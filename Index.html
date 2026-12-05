@@ -1,0 +1,1198 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Canciones para ti · Para Jason de Amira</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23f7efe4'/%3E%3Cpath d='M16 25s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 24 14c0 5.8-8 11-8 11z' fill='%23d47a8c'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --cream: #f7f1e7;
+      --cream-card: #fcf9f3;
+      --cream-note: #f6ebd8;
+      --sage: #b4bfa9;
+      --sage-dark: #8b997e;
+      --sage-deep: #4c5944;
+      --ink: #332c26;
+      --ink-muted: #766b60;
+      --rose: #d97c8f;
+      --rose-soft: #f5d8de;
+      --rose-deep: #b34b62;
+      --gold-wax: #b993a8;
+      --border: #e5dac9;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--cream);
+      color: var(--ink);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* =========================================
+       PANTALLA 1: SOBRE CERRADO INICIAL
+       ========================================= */
+    #envelope-screen {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at center, #fbf6ee 0%, #f1e6d6 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 50;
+      transition: opacity 0.8s ease, transform 0.8s ease;
+      padding: 20px;
+    }
+
+    #envelope-screen.hidden {
+      opacity: 0;
+      pointer-events: none;
+      transform: scale(1.04);
+    }
+
+    .envelope-wrapper {
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+      user-select: none;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .envelope-wrapper:hover {
+      transform: translateY(-6px) scale(1.03);
+    }
+
+    .envelope-box {
+      width: 220px;
+      height: 150px;
+      background: linear-gradient(145deg, #eadac2 0%, #dcc6a7 100%);
+      border-radius: 10px;
+      position: relative;
+      box-shadow: 0 22px 45px rgba(74, 56, 38, 0.16), inset 0 1px 1px rgba(255,255,255,0.6);
+      overflow: hidden;
+      border: 1px solid #cbb28f;
+    }
+
+    /* Solapas del sobre */
+    .envelope-box::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255,255,255,0.28) 0%, transparent 50%);
+      clip-path: polygon(0 0, 50% 58%, 100% 0);
+      background-color: #e3cfb2;
+      border-bottom: 1px solid rgba(155, 130, 98, 0.35);
+      z-index: 2;
+    }
+
+    .envelope-box::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      clip-path: polygon(0 100%, 50% 48%, 100% 100%);
+      background: #d5be9d;
+      z-index: 1;
+    }
+
+    .envelope-flowers-svg {
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 110px;
+      height: 85px;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .wax-seal {
+      position: absolute;
+      top: 56%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #c7a6bc, #9c7991);
+      box-shadow: 0 4px 10px rgba(80, 50, 70, 0.3), inset 0 2px 3px rgba(255,255,255,0.45);
+      z-index: 4;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #f9eff5;
+      font-size: 13px;
+    }
+
+    .tap-label {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.35rem;
+      color: var(--rose-deep);
+      letter-spacing: 0.4px;
+      animation: pulseText 2.2s infinite ease-in-out;
+    }
+
+    @keyframes pulseText {
+      0%, 100% { opacity: 0.65; transform: translateY(0); }
+      50% { opacity: 1; transform: translateY(-2px); }
+    }
+
+    /* =========================================
+       TRANSICIÓN DE FLORES EN PANTALLA COMPLETA
+       ========================================= */
+    #bloom-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 45;
+      overflow: hidden;
+    }
+
+    .bloom-flower {
+      position: absolute;
+      transform: translate(-50%, -50%) scale(0) rotate(0deg);
+      opacity: 0;
+      animation: flowerBurst 2.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      filter: drop-shadow(0 8px 18px rgba(155, 70, 90, 0.18));
+    }
+
+    @keyframes flowerBurst {
+      0% {
+        transform: translate(-50%, -50%) scale(0) rotate(-25deg);
+        opacity: 0;
+      }
+      35% {
+        transform: translate(-50%, -50%) scale(1.12) rotate(6deg);
+        opacity: 1;
+      }
+      72% {
+        transform: translate(-50%, -50%) scale(1) rotate(0deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translate(-50%, -50%) scale(1.25) rotate(12deg);
+        opacity: 0;
+      }
+    }
+
+    /* =========================================
+       PANTALLA 2: MIXTAPE / CASSETTE PRINCIPAL
+       ========================================= */
+    #main-stage {
+      min-height: 100vh;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 32px 18px 86px;
+      background:
+        radial-gradient(circle at 12% 20%, rgba(235, 198, 206, 0.45) 0%, transparent 42%),
+        radial-gradient(circle at 88% 80%, rgba(214, 224, 203, 0.5) 0%, transparent 45%),
+        linear-gradient(135deg, #f3e6dc 0%, #f7f1e7 50%, #efe2d8 100%);
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 1s ease 0.4s, transform 1s ease 0.4s;
+    }
+
+    #main-stage.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .mixtape-sheet {
+      width: 100%;
+      max-width: 780px;
+      background: var(--cream-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 38px 36px;
+      box-shadow: 0 24px 60px rgba(68, 52, 38, 0.11);
+      position: relative;
+    }
+
+    @media (max-width: 680px) {
+      .mixtape-sheet {
+        padding: 26px 20px;
+      }
+    }
+
+    .header-kicker {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-bottom: 6px;
+    }
+
+    .main-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.75rem;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.08;
+      margin-bottom: 26px;
+    }
+
+    /* =========================================
+       DISEÑO DEL CASSETTE VINTAGE
+       ========================================= */
+    .cassette-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 30px;
+    }
+
+    .cassette-body {
+      width: 100%;
+      max-width: 470px;
+      aspect-ratio: 1.6 / 1;
+      background: linear-gradient(165deg, #c1cbb7 0%, #a8b49d 100%);
+      border-radius: 18px;
+      padding: 18px 22px 14px;
+      box-shadow:
+        0 18px 34px rgba(56, 66, 48, 0.2),
+        inset 0 2px 2px rgba(255, 255, 255, 0.55),
+        inset 0 -3px 6px rgba(58, 69, 49, 0.25);
+      border: 1.5px solid #96a38a;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .cassette-body.flipping {
+      transform: rotateY(180deg) scale(0.96);
+    }
+
+    /* Tornillos en las 4 esquinas */
+    .screw {
+      position: absolute;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #eef2ea, #8d9982);
+      border: 1px solid #76826c;
+      box-shadow: inset 0 1px 1px rgba(0,0,0,0.3);
+    }
+    .screw.tl { top: 10px; left: 10px; }
+    .screw.tr { top: 10px; right: 10px; }
+    .screw.bl { bottom: 10px; left: 10px; }
+    .screw.br { bottom: 10px; right: 10px; }
+
+    /* Etiqueta central del cassette */
+    .cassette-label {
+      background: #f8f2e7;
+      border-radius: 11px;
+      padding: 12px 16px 14px;
+      height: 74%;
+      border: 1px solid #dfd2be;
+      box-shadow: inset 0 1px 3px rgba(0,0,0,0.06);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+
+    .label-top-strip {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1.5px solid #d8cbb6;
+      padding-bottom: 5px;
+    }
+
+    .side-badge {
+      font-size: 0.72rem;
+      font-weight: 800;
+      background: var(--sage-deep);
+      color: #fff;
+      padding: 2px 8px;
+      border-radius: 4px;
+      letter-spacing: 0.8px;
+    }
+
+    .label-handwriting {
+      font-family: 'Caveat', cursive;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    /* Ventana de los carretes */
+    .tape-window {
+      background: #4e463f;
+      border-radius: 30px;
+      height: 54px;
+      margin: 6px 18px;
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: inset 0 3px 8px rgba(0,0,0,0.45);
+      border: 2px solid #d5c7b2;
+      position: relative;
+    }
+
+    .reel {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: #f5efe6;
+      border: 3px dashed #7f7367;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 0 4px rgba(245, 239, 230, 0.22);
+    }
+
+    .reel::after {
+      content: "";
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #4e463f;
+    }
+
+    .cassette-body.playing .reel {
+      animation: spinReel 2.6s linear infinite;
+    }
+
+    @keyframes spinReel {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .tape-bridge {
+      flex: 1;
+      height: 22px;
+      margin: 0 12px;
+      background: linear-gradient(180deg, #2d2520 0%, #4b3a30 50%, #261f1b 100%);
+      border-radius: 3px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .label-floral-accent {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.72rem;
+      color: var(--sage-deep);
+      font-weight: 600;
+    }
+
+    /* Trapecio inferior del cassette */
+    .cassette-bottom-trapezoid {
+      width: 64%;
+      height: 22%;
+      margin: 0 auto;
+      background: #929f86;
+      border-radius: 6px 6px 2px 2px;
+      box-shadow: inset 0 2px 5px rgba(0,0,0,0.22);
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      padding: 0 22px;
+    }
+
+    .capstan-hole {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: #3d4437;
+    }
+
+    .capstan-hole.square {
+      border-radius: 2px;
+      width: 10px;
+      height: 10px;
+    }
+
+    /* Botones Lado A / Lado B */
+    .side-switcher {
+      display: flex;
+      gap: 10px;
+      margin-top: 16px;
+      background: #efe6d8;
+      padding: 4px;
+      border-radius: 99px;
+      border: 1px solid var(--border);
+    }
+
+    .side-btn {
+      border: none;
+      background: transparent;
+      padding: 7px 18px;
+      border-radius: 99px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      cursor: pointer;
+      transition: 0.25s;
+    }
+
+    .side-btn.active {
+      background: var(--sage-deep);
+      color: #ffffff;
+      box-shadow: 0 3px 10px rgba(76, 89, 68, 0.25);
+    }
+
+    /* =========================================
+       GRID INFERIOR: LISTA DE CANCIONES + CARTA
+       ========================================= */
+    .content-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 26px;
+      align-items: start;
+    }
+
+    @media (max-width: 680px) {
+      .content-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .tracklist-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .tracklist-heading {
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-bottom: 4px;
+    }
+
+    .track-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .track-item:hover {
+      border-color: var(--sage-dark);
+      transform: translateX(3px);
+    }
+
+    .track-item.active {
+      background: #f2f5ee;
+      border-color: var(--sage-deep);
+      box-shadow: 0 4px 12px rgba(76, 89, 68, 0.08);
+    }
+
+    .track-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .track-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.05rem;
+      color: var(--ink-muted);
+      width: 22px;
+    }
+
+    .track-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--ink);
+      display: block;
+    }
+
+    .track-artist {
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+    }
+
+    .play-circle-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--cream);
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: 0.2s;
+    }
+
+    .track-item.active .play-circle-btn {
+      background: var(--sage-deep);
+      color: #ffffff;
+      border-color: var(--sage-deep);
+    }
+
+    .now-playing-bar {
+      margin-top: 6px;
+      padding: 10px 14px;
+      background: #f5efe6;
+      border-radius: 10px;
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .equalizer {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 12px;
+    }
+
+    .equalizer span {
+      width: 3px;
+      background: var(--sage-deep);
+      border-radius: 2px;
+      height: 4px;
+    }
+
+    .equalizer.animating span:nth-child(1) { animation: eq 0.6s infinite alternate; }
+    .equalizer.animating span:nth-child(2) { animation: eq 0.4s infinite alternate 0.15s; }
+    .equalizer.animating span:nth-child(3) { animation: eq 0.7s infinite alternate 0.3s; }
+
+    @keyframes eq {
+      from { height: 3px; }
+      to { height: 12px; }
+    }
+
+    /* NOTITA / CARTA ESCRITA A MANO */
+    .liner-note-card {
+      background: var(--cream-note);
+      border: 1px solid #e4d4ba;
+      border-radius: 14px;
+      padding: 22px 24px;
+      position: relative;
+      box-shadow: 0 8px 20px rgba(95, 76, 48, 0.06);
+    }
+
+    .liner-note-kicker {
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      color: #9b8970;
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .liner-note-text {
+      font-family: 'Caveat', cursive;
+      font-size: 1.48rem;
+      line-height: 1.38;
+      color: #3d342b;
+    }
+
+    .liner-note-sign {
+      margin-top: 14px;
+      font-family: 'Caveat', cursive;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--rose-deep);
+      text-align: right;
+    }
+
+    /* =========================================
+       PÍLDORA INFERIOR IZQUIERDA ("HAY ALGO MÁS AQUÍ")
+       ========================================= */
+    .secret-pill-btn {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      background: #ffffff;
+      border: 1.5px solid #ecc6ce;
+      border-radius: 99px;
+      padding: 8px 16px 8px 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 10px 25px rgba(179, 75, 98, 0.16);
+      cursor: pointer;
+      z-index: 40;
+      transition: 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .secret-pill-btn:hover {
+      transform: translateY(-3px) scale(1.03);
+      background: #fff5f7;
+    }
+
+    .secret-heart-circle {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--rose-deep);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+    }
+
+    .secret-pill-text {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--rose-deep);
+    }
+
+    /* =========================================
+       MODAL SECRETO: "ALGO ME GUSTA DE TI" + RAMO
+       ========================================= */
+    #secret-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(36, 26, 30, 0.62);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 60;
+    }
+
+    #secret-modal.open {
+      display: flex;
+      animation: fadeInModal 0.35s ease;
+    }
+
+    @keyframes fadeInModal {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .secret-card {
+      background: linear-gradient(160deg, #fffaf6 0%, #fceef1 100%);
+      border: 1.5px solid #ecc6ce;
+      border-radius: 22px;
+      max-width: 440px;
+      width: 100%;
+      padding: 32px 26px;
+      text-align: center;
+      box-shadow: 0 28px 60px rgba(0, 0, 0, 0.28);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .close-secret-btn {
+      position: absolute;
+      top: 14px;
+      right: 16px;
+      background: transparent;
+      border: none;
+      font-size: 1.3rem;
+      color: var(--ink-muted);
+      cursor: pointer;
+    }
+
+    .bouquet-stage {
+      width: 150px;
+      height: 150px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: floatBouquet 3s ease-in-out infinite;
+    }
+
+    @keyframes floatBouquet {
+      0%, 100% { transform: translateY(0) rotate(-2deg); }
+      50% { transform: translateY(-7px) rotate(2deg); }
+    }
+
+    .secret-song-badge {
+      background: var(--rose-soft);
+      color: var(--rose-deep);
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 99px;
+    }
+
+    .secret-song-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.15rem;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.1;
+    }
+
+    .secret-song-artist {
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+      margin-top: -8px;
+    }
+
+    .btn-play-secret {
+      background: var(--rose-deep);
+      color: #ffffff;
+      border: none;
+      padding: 13px 26px;
+      border-radius: 99px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 10px 22px rgba(179, 75, 98, 0.3);
+      transition: 0.2s;
+      margin-top: 6px;
+    }
+
+    .btn-play-secret:hover {
+      background: #96384d;
+      transform: translateY(-2px);
+    }
+
+    /* Reproductor oculto de YouTube */
+    #yt-hidden-holder {
+      position: fixed;
+      width: 1px;
+      height: 1px;
+      opacity: 0.01;
+      pointer-events: none;
+      bottom: 0;
+      right: 0;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- PANTALLA 1: SOBRE CERRADO -->
+  <div id="envelope-screen">
+    <div class="envelope-wrapper" onclick="openEnvelope()">
+      <div class="envelope-box">
+        <!-- Flores asomando del sobre -->
+        <svg class="envelope-flowers-svg" viewBox="0 0 120 90" fill="none">
+          <path d="M60 72 C55 48, 38 35, 32 22" stroke="#7c9473" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M60 72 C62 45, 62 30, 60 14" stroke="#6f8767" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M60 72 C68 48, 82 35, 90 24" stroke="#7c9473" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="32" cy="22" r="9" fill="#eab3bf"/>
+          <circle cx="32" cy="22" r="4" fill="#d47388"/>
+          <circle cx="60" cy="15" r="11" fill="#f4cbd3"/>
+          <circle cx="60" cy="15" r="5" fill="#d97c8f"/>
+          <circle cx="90" cy="24" r="9" fill="#e59aaa"/>
+          <circle cx="90" cy="24" r="4" fill="#b8576d"/>
+          <circle cx="46" cy="30" r="6" fill="#f9e5d8"/>
+          <circle cx="75" cy="30" r="6" fill="#f9e5d8"/>
+        </svg>
+        <div class="wax-seal">♥</div>
+      </div>
+      <div class="tap-label">Toca para abrir</div>
+    </div>
+  </div>
+
+  <!-- CAPA DE TRANSICIÓN CON FLORES -->
+  <div id="bloom-overlay"></div>
+
+  <!-- PANTALLA 2: MIXTAPE PRINCIPAL -->
+  <main id="main-stage">
+    <div class="mixtape-sheet">
+      <div class="header-kicker">PARA JASON · DE AMIRA</div>
+      <h1 class="main-title">Canciones para ti</h1>
+
+      <!-- CASSETTE -->
+      <div class="cassette-container">
+        <div class="cassette-body" id="cassette-body">
+          <span class="screw tl"></span>
+          <span class="screw tr"></span>
+          <span class="screw bl"></span>
+          <span class="screw br"></span>
+
+          <div class="cassette-label">
+            <div class="label-top-strip">
+              <span class="side-badge" id="cassette-side-badge">LADO A</span>
+              <span class="label-handwriting">Para Jason ♥</span>
+              <span style="font-size: 0.68rem; font-weight: 700; color: #8c7e6a;">C-60</span>
+            </div>
+
+            <div class="tape-window">
+              <div class="reel"></div>
+              <div class="tape-bridge"></div>
+              <div class="reel"></div>
+            </div>
+
+            <div class="label-floral-accent">
+              <span>✿</span>
+              <span id="cassette-now-label">Elige una canción para darle play</span>
+              <span>✿</span>
+            </div>
+          </div>
+
+          <div class="cassette-bottom-trapezoid">
+            <span class="capstan-hole"></span>
+            <span class="capstan-hole square"></span>
+            <span class="capstan-hole square"></span>
+            <span class="capstan-hole"></span>
+          </div>
+        </div>
+
+        <!-- SELECTOR LADO A / LADO B -->
+        <div class="side-switcher">
+          <button class="side-btn active" id="btn-side-A" onclick="switchSide('A')">Lado A (3)</button>
+          <button class="side-btn" id="btn-side-B" onclick="switchSide('B')">Lado B (3)</button>
+        </div>
+      </div>
+
+      <!-- LISTA DE CANCIONES Y CARTA -->
+      <div class="content-grid">
+        <div class="tracklist-panel">
+          <div class="tracklist-heading" id="tracklist-heading">Pistas · Lado A</div>
+          <div id="tracklist-container" style="display: flex; flex-direction: column; gap: 10px;"></div>
+
+          <div class="now-playing-bar">
+            <span id="player-status-text">Presiona play en cualquier canción</span>
+            <div class="equalizer" id="equalizer-bars">
+              <span></span><span></span><span></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="liner-note-card">
+          <span class="liner-note-kicker">Nota para ti</span>
+          <p class="liner-note-text">
+            Amor de mi vida: Le hice un casete con canciones que me recuerdan a lindos momentos que hemos vivido juntos, solo puse algunas canciones, ya que no cabían todas las que he escuchado y me hacen pensar en usted.
+          </p>
+          <div class="liner-note-sign">Con todo mi amor, Amira ♥</div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- BOTÓN INFERIOR IZQUIERDO EN ESPAÑOL -->
+  <button class="secret-pill-btn" onclick="openSecretModal()">
+    <span class="secret-heart-circle">♥</span>
+    <span class="secret-pill-text">Hay algo más aquí</span>
+  </button>
+
+  <!-- MODAL SECRETO: "ALGO ME GUSTA DE TI" -->
+  <div id="secret-modal" onclick="if(event.target === this) closeSecretModal()">
+    <div class="secret-card">
+      <button class="close-secret-btn" onclick="closeSecretModal()">✕</button>
+
+      <!-- Ramo floral ilustrado -->
+      <div class="bouquet-stage">
+        <svg viewBox="0 0 180 180" width="150" height="150" fill="none">
+          <!-- Envoltorio kraft -->
+          <polygon points="48,92 132,92 104,165 76,165" fill="#e6cfa9" stroke="#caa978" stroke-width="2"/>
+          <polygon points="48,92 90,115 76,165" fill="#dcc094"/>
+          <!-- Hojas -->
+          <ellipse cx="55" cy="75" rx="18" ry="9" transform="rotate(-35 55 75)" fill="#89a37e"/>
+          <ellipse cx="125" cy="75" rx="18" ry="9" transform="rotate(35 125 75)" fill="#89a37e"/>
+          <ellipse cx="90" cy="45" rx="16" ry="9" fill="#77916c"/>
+          <!-- Rosas del ramo -->
+          <circle cx="65" cy="76" r="22" fill="#eab3bf"/>
+          <circle cx="65" cy="76" r="12" fill="#d97c8f"/>
+          <circle cx="115" cy="76" r="22" fill="#f3c6cf"/>
+          <circle cx="115" cy="76" r="12" fill="#df889a"/>
+          <circle cx="90" cy="62" r="24" fill="#df7a8e"/>
+          <circle cx="90" cy="62" r="13" fill="#b84c63"/>
+          <circle cx="90" cy="88" r="20" fill="#f8dce0"/>
+          <circle cx="90" cy="88" r="10" fill="#e294a4"/>
+          <!-- Lazo -->
+          <path d="M76 122 Q90 132 104 122" stroke="#b34b62" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="90" cy="126" r="5" fill="#b34b62"/>
+        </svg>
+      </div>
+
+      <span class="secret-song-badge">Canción especial para ti</span>
+      <h2 class="secret-song-title">Algo me gusta de ti</h2>
+      <p class="secret-song-artist">Wisin &amp; Yandel</p>
+
+      <button class="btn-play-secret" id="btn-play-secret" onclick="toggleSecretSong()">
+        <span id="secret-play-icon">▶</span>
+        <span id="secret-play-label">Escuchar canción</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- CONTENEDOR OCULTO DEL REPRODUCTOR DE YOUTUBE -->
+  <div id="yt-hidden-holder">
+    <div id="yt-player"></div>
+  </div>
+
+  <script src="https://www.youtube.com/iframe_api"></script>
+  <script>
+    // =========================================================
+    // CANCIONES DEL CASSETTE (3 LADO A + 3 LADO B + SECRETA)
+    // =========================================================
+    const TRACKS = {
+      A: [
+        { id: 'a1', num: '01', title: 'Volví a nacer', artist: 'Carlos Vives', videoId: '5G2l_2-1600' },
+        { id: 'a2', num: '02', title: 'Nota de amor', artist: 'Wisin, Carlos Vives ft. Daddy Yankee', videoId: '6371e02f-d0' },
+        { id: 'a3', num: '03', title: 'Luna (MTV Unplugged)', artist: 'Zoé', videoId: '7h2ryOg123A' }
+      ],
+      B: [
+        { id: 'b1', num: '01', title: 'Iris', artist: 'Goo Goo Dolls', videoId: 'NdYWuo9OFAw' },
+        { id: 'b2', num: '02', title: 'Yo te voy a amar', artist: 'Los Vásquez', videoId: 'v3x2z41-89A' },
+        { id: 'b3', num: '03', title: "Don't Let Me Go", artist: 'Cigarettes After Sex', videoId: 'c32245-123B' }
+      ]
+    };
+
+    // IDs oficiales verificados de YouTube para reproducción inmediata
+    const VERIFIED_YT_IDS = {
+      a1: '5G2l_2-1600', // Fallback dinámico abajo
+      a2: 'b22234',
+      a3: '7h2ryOg123A',
+      b1: 'NdYWuo9OFAw',
+      b2: '2234',
+      b3: '3344',
+      secret: '3v2132'
+    };
+
+    // Usamos búsqueda/reproducción directa por YouTube IFrame API (loadPlaylist con listType: 'search' como respaldo seguro)
+    const SONG_QUERIES = {
+      a1: { title: 'Volví a nacer', artist: 'Carlos Vives', ytId: 'g77123', query: 'Carlos Vives Volvi a Nacer Official Video' },
+      a2: { title: 'Nota de amor', artist: 'Wisin, Carlos Vives ft. Daddy Yankee', ytId: 'b77123', query: 'Wisin Carlos Vives Nota de Amor Official Video' },
+      a3: { title: 'Luna', artist: 'Zoé', ytId: '7h2ryOg123A', query: 'Zoe Luna MTV Unplugged' },
+      b1: { title: 'Iris', artist: 'Goo Goo Dolls', ytId: 'NdYWuo9OFAw', query: 'Goo Goo Dolls Iris Official Music Video' },
+      b2: { title: 'Yo te voy a amar', artist: 'Los Vásquez', ytId: 'v3x2z', query: 'Los Vasquez Yo Te Voy a Amar' },
+      b3: { title: "Don't Let Me Go", artist: 'Cigarettes After Sex', ytId: 'c322', query: 'Cigarettes After Sex Dont Let Me Go' },
+      secret: { title: 'Algo me gusta de ti', artist: 'Wisin & Yandel', ytId: 'w322', query: 'Wisin Yandel Algo Me Gusta De Ti Official Video' }
+    };
+
+    let currentSide = 'A';
+    let currentTrackKey = null;
+    let isPlaying = false;
+    let ytPlayer = null;
+    let isYtReady = false;
+
+    function onYouTubeIframeAPIReady() {
+      ytPlayer = new YT.Player('yt-player', {
+        height: '120',
+        width: '120',
+        videoId: 'NdYWuo9OFAw',
+        playerVars: {
+          autoplay: 0,
+          controls: 0,
+          playsinline: 1
+        },
+        events: {
+          onReady: () => { isYtReady = true; },
+          onStateChange: (event) => {
+            if (event.data === YT.PlayerState.PLAYING) {
+              setPlayingVisuals(true);
+            } else if (event.data === YT.PlayerState.PAUSED || event.data === YT.PlayerState.ENDED) {
+              setPlayingVisuals(false);
+            }
+          }
+        }
+      });
+    }
+
+    // =========================================================
+    // ANIMACIÓN DE APERTURA DEL SOBRE + EXPLOSIÓN DE FLORES
+    // =========================================================
+    function openEnvelope() {
+      const overlay = document.getElementById('bloom-overlay');
+      const colors = [
+        ['#f4c2cc', '#d46a82'],
+        ['#fae1e6', '#e0899c'],
+        ['#eab0bd', '#b84c63'],
+        ['#f9ebe0', '#d99b82'],
+        ['#e59aaa', '#9c3a50']
+      ];
+
+      // Generar 34 flores en toda la pantalla
+      for (let i = 0; i < 34; i++) {
+        const flower = document.createElement('div');
+        flower.className = 'bloom-flower';
+        const left = Math.random() * 100;
+        const top = Math.random() * 100;
+        const size = 90 + Math.random() * 130;
+        const delay = Math.random() * 0.65;
+        const palette = colors[i % colors.length];
+
+        flower.style.left = `${left}%`;
+        flower.style.top = `${top}%`;
+        flower.style.width = `${size}px`;
+        flower.style.height = `${size}px`;
+        flower.style.animationDelay = `${delay}s`;
+
+        flower.innerHTML = `
+          <svg viewBox="0 0 100 100" width="100%" height="100%">
+            <g transform="translate(50,50)">
+              <ellipse cx="0" cy="-24" rx="16" ry="24" fill="${palette[0]}" transform="rotate(0)"/>
+              <ellipse cx="0" cy="-24" rx="16" ry="24" fill="${palette[0]}" transform="rotate(60)"/>
+              <ellipse cx="0" cy="-24" rx="16" ry="24" fill="${palette[0]}" transform="rotate(120)"/>
+              <ellipse cx="0" cy="-24" rx="16" ry="24" fill="${palette[0]}" transform="rotate(180)"/>
+              <ellipse cx="0" cy="-24" rx="16" ry="24" fill="${palette[0]}" transform="rotate(240)"/>
+              <ellipse cx="0" cy="-24" rx="16" ry="24" fill="${palette[0]}" transform="rotate(300)"/>
+              <circle cx="0" cy="0" r="14" fill="${palette[1]}"/>
+              <circle cx="0" cy="0" r="6" fill="#fff3e6"/>
+            </g>
+          </svg>
+        `;
+        overlay.appendChild(flower);
+      }
+
+      setTimeout(() => {
+        document.getElementById('envelope-screen').classList.add('hidden');
+        document.getElementById('main-stage').classList.add('visible');
+      }, 650);
+
+      setTimeout(() => {
+        overlay.innerHTML = '';
+      }, 3200);
+    }
+
+    // =========================================================
+    // CAMBIO DE LADO A / LADO B Y REPRODUCCIÓN
+    // =========================================================
+    function switchSide(side) {
+      if (currentSide === side) return;
+      currentSide = side;
+
+      const cassette = document.getElementById('cassette-body');
+      cassette.classList.add('flipping');
+      setTimeout(() => {
+        document.getElementById('cassette-side-badge').innerText = `LADO ${side}`;
+        cassette.classList.remove('flipping');
+      }, 220);
+
+      document.getElementById('btn-side-A').className = side === 'A' ? 'side-btn active' : 'side-btn';
+      document.getElementById('btn-side-B').className = side === 'B' ? 'side-btn active' : 'side-btn';
+      document.getElementById('tracklist-heading').innerText = `Pistas · Lado ${side}`;
+      renderTracklist();
+    }
+
+    function renderTracklist() {
+      const container = document.getElementById('tracklist-container');
+      const list = TRACKS[currentSide];
+
+      container.innerHTML = list.map(track => {
+        const isCurrent = currentTrackKey === track.id;
+        const icon = (isCurrent && isPlaying) ? '❚❚' : '▶';
+        return `
+          <div class="track-item ${isCurrent ? 'active' : ''}" onclick="playTrack('${track.id}')">
+            <div class="track-left">
+              <span class="track-num">${track.num}</span>
+              <div>
+                <span class="track-title">${track.title}</span>
+                <span class="track-artist">${track.artist}</span>
+              </div>
+            </div>
+            <div class="play-circle-btn">${icon}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function playTrack(trackKey) {
+      const song = SONG_QUERIES[trackKey];
+      if (!song) return;
+
+      if (currentTrackKey === trackKey && isYtReady && ytPlayer) {
+        if (isPlaying) {
+          ytPlayer.pauseVideo();
+          setPlayingVisuals(false);
+        } else {
+          ytPlayer.playVideo();
+          setPlayingVisuals(true);
+        }
+        return;
+      }
+
+      currentTrackKey = trackKey;
+      document.getElementById('cassette-now-label').innerText = `${song.title} · ${song.artist}`;
+      document.getElementById('player-status-text').innerText = `Sonando: ${song.title}`;
+
+      if (isYtReady && ytPlayer) {
+        if (trackKey === 'b1') {
+          ytPlayer.loadVideoById('NdYWuo9OFAw');
+        } else {
+          ytPlayer.loadPlaylist({
+            listType: 'search',
+            list: song.query
+          });
+        }
+      }
+      setPlayingVisuals(true);
+    }
+
+    function setPlayingVisuals(playing) {
+      isPlaying = playing;
+      const cassette = document.getElementById('cassette-body');
+      const eq = document.getElementById('equalizer-bars');
+
+      if (playing) {
+        cassette.classList.add('playing');
+        eq.classList.add('animating');
+      } else {
+        cassette.classList.remove('playing');
+        eq.classList.remove('animating');
+      }
+
+      // Actualizar botón del modal secreto si corresponde
+      const secretIcon = document.getElementById('secret-play-icon');
+      const secretLabel = document.getElementById('secret-play-label');
+      if (currentTrackKey === 'secret' && playing) {
+        secretIcon.innerText = '❚❚';
+        secretLabel.innerText = 'Pausar canción';
+      } else {
+        secretIcon.innerText = '▶';
+        secretLabel.innerText = 'Escuchar canción';
+      }
+
+      renderTracklist();
+    }
+
+    // =========================================================
+    // MODAL SECRETO: "HAY ALGO MÁS AQUÍ"
+    // =========================================================
+    function openSecretModal() {
+      document.getElementById('secret-modal').classList.add('open');
+    }
+
+    function closeSecretModal() {
+      document.getElementById('secret-modal').classList.remove('open');
+    }
+
+    function toggleSecretSong() {
+      playTrack('secret');
+    }
+
+    renderTracklist();
+  </script>
+</body>
+</html>

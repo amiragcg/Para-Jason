@@ -562,18 +562,19 @@
       border-color: var(--sage-deep);
     }
 
-    .yt-audio-box {
+    /* CAJA DEL REPRODUCTOR DE SPOTIFY */
+    .spotify-audio-box {
       margin-top: 8px;
       background: #f5efe6;
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: 14px;
       padding: 10px;
       display: flex;
       flex-direction: column;
       gap: 8px;
     }
 
-    .yt-status-row {
+    .spotify-status-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -581,18 +582,19 @@
       color: var(--ink-muted);
     }
 
-    .yt-frame-wrap {
+    .spotify-frame-wrap {
       width: 100%;
-      height: 86px;
-      border-radius: 8px;
+      height: 82px;
+      border-radius: 12px;
       overflow: hidden;
-      background: #231f1d;
+      background: #ece3d5;
     }
 
-    .yt-frame-wrap iframe {
+    .spotify-frame-wrap iframe {
       width: 100%;
-      height: 100%;
+      height: 82px;
       border: none;
+      border-radius: 12px;
     }
 
     .equalizer {
@@ -826,7 +828,6 @@
       justify-content: center;
     }
 
-    /* Encuadre automático para que sus caritas salgan centradas incluso sin recortar la foto */
     .mini-photo-slot img.jason-crop {
       width: 100%;
       height: 100%;
@@ -881,18 +882,17 @@
 
     .secret-player-box {
       width: 100%;
-      height: 96px;
+      height: 82px;
       border-radius: 12px;
       overflow: hidden;
-      border: 1.5px solid #ecc6ce;
-      background: #1e1719;
       margin-top: 2px;
     }
 
     .secret-player-box iframe {
       width: 100%;
-      height: 100%;
+      height: 82px;
       border: none;
+      border-radius: 12px;
     }
   </style>
 </head>
@@ -1043,16 +1043,16 @@
           <div class="tracklist-heading" id="tracklist-heading">Pistas · Lado A</div>
           <div id="tracklist-container" style="display: flex; flex-direction: column; gap: 10px;"></div>
 
-          <div class="yt-audio-box">
-            <div class="yt-status-row">
+          <div class="spotify-audio-box">
+            <div class="spotify-status-row">
               <span id="player-status-text">Selecciona una canción de la lista</span>
               <div class="equalizer" id="equalizer-bars">
                 <span></span><span></span><span></span>
               </div>
             </div>
-            <div class="yt-frame-wrap" id="main-yt-container">
-              <div style="height: 100%; display: flex; align-items: center; justify-content: center; color: #cbbba8; font-size: 0.75rem;">
-                Reproductor listo · Elige una pista arriba
+            <div class="spotify-frame-wrap" id="main-spotify-container">
+              <div style="height: 100%; display: flex; align-items: center; justify-content: center; color: #766b60; font-size: 0.76rem;">
+                Reproductor sin anuncios listo · Elige una pista
               </div>
             </div>
           </div>
@@ -1158,7 +1158,7 @@
       <h2 class="secret-song-title">Algo me gusta de ti</h2>
       <p class="secret-song-artist">Wisin &amp; Yandel</p>
 
-      <div class="secret-player-box" id="secret-yt-container"></div>
+      <div class="secret-player-box" id="secret-spotify-container"></div>
     </div>
   </div>
 
@@ -1176,14 +1176,15 @@
       ]
     };
 
-    const VERIFIED_SONGS = {
-      a1: { title: 'Volví a nacer', artist: 'Carlos Vives', yt: 'NC1kxtnhRgU' },
-      a2: { title: 'Nota de amor', artist: 'Wisin, Carlos Vives ft. Daddy Yankee', yt: 'XSCL5Uo1h4M' },
-      a3: { title: 'Luna', artist: 'Zoé', yt: 'lY3g3h0iP3A' },
-      b1: { title: 'Iris', artist: 'Goo Goo Dolls', yt: 'WtbYM7Hm_Pk' },
-      b2: { title: 'Yo te voy a amar', artist: 'Los Vásquez', yt: '6W4L2O-JQ-w' },
-      b3: { title: "Don't Let Me Go", artist: 'Cigarettes After Sex', yt: 'CUbJQGqFoi0' },
-      secret: { title: 'Algo me gusta de ti', artist: 'Wisin & Yandel', yt: 'JL48tS4hohw' }
+    // Tus 7 enlaces exactos de Spotify (sin anuncios)
+    const SPOTIFY_SONGS = {
+      a1: { title: 'Volví a nacer', artist: 'Carlos Vives', sp: '6Al0Kpd4VrRZ0Z4kTThNPa' },
+      a2: { title: 'Nota de amor', artist: 'Wisin, Carlos Vives ft. Daddy Yankee', sp: '4YW2Fr25fHwUt6qgvM1iE1' },
+      a3: { title: 'Luna', artist: 'Zoé', sp: '7b3k8I1fncAzbk9PHnLkbX' },
+      b1: { title: 'Iris', artist: 'Goo Goo Dolls', sp: '6Qyc6fS4DsZjB2mRW9DsQs' },
+      b2: { title: 'Yo te voy a amar', artist: 'Los Vásquez', sp: '6LViSGsbavDftd81P650bb' },
+      b3: { title: "Don't Let Me Go", artist: 'Cigarettes After Sex', sp: '0nEGX81PCOQyGsXmllrOjI' },
+      secret: { title: 'Algo me gusta de ti', artist: 'Wisin & Yandel', sp: '3nDNXKBb5fRTuQXpeowWTT' }
     };
 
     let currentSide = 'A';
@@ -1284,29 +1285,28 @@
       }).join('');
     }
 
-    // Play / Stop toggle en el mismo botón
     function toggleTrack(trackKey) {
       if (currentTrackKey === trackKey) {
         stopPlayback();
         return;
       }
 
-      const song = VERIFIED_SONGS[trackKey];
+      const song = SPOTIFY_SONGS[trackKey];
       if (!song) return;
 
       currentTrackKey = trackKey;
       document.getElementById('cassette-now-label').innerText = `${song.title} · ${song.artist}`;
-      document.getElementById('player-status-text').innerText = `Reproduciendo: ${song.title}`;
+      document.getElementById('player-status-text').innerText = `Cargando en Spotify: ${song.title}`;
       document.getElementById('cassette-body').classList.add('playing');
       document.getElementById('equalizer-bars').classList.add('animating');
 
-      document.getElementById('secret-yt-container').innerHTML = '';
+      document.getElementById('secret-spotify-container').innerHTML = '';
 
-      document.getElementById('main-yt-container').innerHTML = `
+      document.getElementById('main-spotify-container').innerHTML = `
         <iframe
-          src="https://www.youtube.com/embed/${song.yt}?autoplay=1&rel=0"
-          allow="autoplay; encrypted-media"
-          allowfullscreen>
+          src="https://open.spotify.com/embed/track/${song.sp}?utm_source=generator&theme=0"
+          allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+          loading="lazy">
         </iframe>
       `;
 
@@ -1319,8 +1319,8 @@
       document.getElementById('player-status-text').innerText = 'Reproducción detenida';
       document.getElementById('cassette-body').classList.remove('playing');
       document.getElementById('equalizer-bars').classList.remove('animating');
-      document.getElementById('main-yt-container').innerHTML = `
-        <div style="height: 100%; display: flex; align-items: center; justify-content: center; color: #cbbba8; font-size: 0.75rem;">
+      document.getElementById('main-spotify-container').innerHTML = `
+        <div style="height: 100%; display: flex; align-items: center; justify-content: center; color: #766b60; font-size: 0.76rem;">
           Reproductor detenido · Elige una pista arriba
         </div>
       `;
@@ -1332,18 +1332,18 @@
       document.getElementById('cassette-body').classList.add('playing');
       document.getElementById('secret-modal').classList.add('open');
 
-      document.getElementById('secret-yt-container').innerHTML = `
+      document.getElementById('secret-spotify-container').innerHTML = `
         <iframe
-          src="https://www.youtube.com/embed/${VERIFIED_SONGS.secret.yt}?autoplay=1&rel=0"
-          allow="autoplay; encrypted-media"
-          allowfullscreen>
+          src="https://open.spotify.com/embed/track/${SPOTIFY_SONGS.secret.sp}?utm_source=generator&theme=0"
+          allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+          loading="lazy">
         </iframe>
       `;
     }
 
     function closeSecretModal() {
       document.getElementById('secret-modal').classList.remove('open');
-      document.getElementById('secret-yt-container').innerHTML = '';
+      document.getElementById('secret-spotify-container').innerHTML = '';
       document.getElementById('cassette-body').classList.remove('playing');
     }
 

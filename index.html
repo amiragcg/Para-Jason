@@ -145,7 +145,7 @@
     }
 
     /* =========================================
-       EXPLOSIÓN DE PEONÍAS Y ROSAS REALISTAS
+       EXPLOSIÓN DE PEONÍAS Y ROSAS
        ========================================= */
     #bloom-overlay {
       position: fixed;
@@ -562,19 +562,19 @@
       border-color: var(--sage-deep);
     }
 
-    /* CAJA DEL REPRODUCTOR DE SPOTIFY */
-    .spotify-audio-box {
+    /* BARRA DE PROGRESO Y ESTADO DE AUDIO */
+    .audio-bar-box {
       margin-top: 8px;
       background: #f5efe6;
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 10px;
+      padding: 12px 14px;
       display: flex;
       flex-direction: column;
       gap: 8px;
     }
 
-    .spotify-status-row {
+    .audio-status-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -582,19 +582,21 @@
       color: var(--ink-muted);
     }
 
-    .spotify-frame-wrap {
+    .progress-track {
       width: 100%;
-      height: 82px;
-      border-radius: 12px;
+      height: 6px;
+      background: #e2d6c3;
+      border-radius: 99px;
       overflow: hidden;
-      background: #ece3d5;
+      cursor: pointer;
     }
 
-    .spotify-frame-wrap iframe {
-      width: 100%;
-      height: 82px;
-      border: none;
-      border-radius: 12px;
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--sage-deep);
+      border-radius: 99px;
+      transition: width 0.2s linear;
     }
 
     .equalizer {
@@ -699,7 +701,7 @@
     }
 
     /* =========================================
-       MODAL SECRETO: RAMO REALISTA + MINI JASON Y MINI AMIRA
+       MODAL SECRETO: RAMO + MINI JASON & MINI AMIRA + ALGO ME GUSTA DE TI
        ========================================= */
     #secret-modal {
       position: fixed;
@@ -755,7 +757,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 12px;
+      gap: 14px;
       width: 100%;
       margin-top: 6px;
       flex-wrap: wrap;
@@ -828,21 +830,10 @@
       justify-content: center;
     }
 
-    .mini-photo-slot img.jason-crop {
+    .mini-photo-slot img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: 48% 36%;
-      transform: scale(1.45);
-      display: block;
-    }
-
-    .mini-photo-slot img.amira-crop {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: 48% 48%;
-      transform: scale(1.55);
       display: block;
     }
 
@@ -868,7 +859,7 @@
 
     .secret-song-title {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 2.15rem;
+      font-size: 2.2rem;
       font-weight: 700;
       color: var(--ink);
       line-height: 1.08;
@@ -880,19 +871,26 @@
       margin-top: -8px;
     }
 
-    .secret-player-box {
-      width: 100%;
-      height: 82px;
-      border-radius: 12px;
-      overflow: hidden;
-      margin-top: 2px;
+    .secret-control-btn {
+      margin-top: 4px;
+      background: var(--rose-deep);
+      color: #fff;
+      border: none;
+      border-radius: 99px;
+      padding: 11px 24px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 8px 20px rgba(179, 75, 98, 0.28);
+      transition: 0.2s;
     }
 
-    .secret-player-box iframe {
-      width: 100%;
-      height: 82px;
-      border: none;
-      border-radius: 12px;
+    .secret-control-btn:hover {
+      transform: scale(1.04);
+      background: #9c3b50;
     }
   </style>
 </head>
@@ -921,7 +919,7 @@
     </div>
   </div>
 
-  <!-- EXPLOSIÓN DE FLORES REALISTAS -->
+  <!-- EXPLOSIÓN DE FLORES -->
   <div id="bloom-overlay"></div>
 
   <!-- PANTALLA 2: MIXTAPE PRINCIPAL -->
@@ -1043,17 +1041,18 @@
           <div class="tracklist-heading" id="tracklist-heading">Pistas · Lado A</div>
           <div id="tracklist-container" style="display: flex; flex-direction: column; gap: 10px;"></div>
 
-          <div class="spotify-audio-box">
-            <div class="spotify-status-row">
-              <span id="player-status-text">Selecciona una canción de la lista</span>
-              <div class="equalizer" id="equalizer-bars">
-                <span></span><span></span><span></span>
+          <div class="audio-bar-box">
+            <div class="audio-status-row">
+              <span id="player-status-text">Selecciona una canción para reproducir</span>
+              <div style="display: flex; align-items: center; gap: 8px;">
+                <span id="time-display" style="font-size: 0.72rem;">0:00</span>
+                <div class="equalizer" id="equalizer-bars">
+                  <span></span><span></span><span></span>
+                </div>
               </div>
             </div>
-            <div class="spotify-frame-wrap" id="main-spotify-container">
-              <div style="height: 100%; display: flex; align-items: center; justify-content: center; color: #766b60; font-size: 0.76rem;">
-                Reproductor sin anuncios listo · Elige una pista
-              </div>
+            <div class="progress-track" onclick="seekAudio(event)">
+              <div class="progress-fill" id="progress-fill"></div>
             </div>
           </div>
         </div>
@@ -1075,7 +1074,7 @@
     <span class="secret-pill-text">Hay algo más aquí</span>
   </button>
 
-  <!-- MODAL SECRETO: RAMO REALISTA + MINI JASON Y MINI AMIRA + ALGO ME GUSTA DE TI -->
+  <!-- MODAL SECRETO: RAMO + MINI JASON & MINI AMIRA + ALGO ME GUSTA DE TI -->
   <div id="secret-modal" onclick="if(event.target === this) closeSecretModal()">
     <div class="secret-card">
       <button class="close-secret-btn" onclick="closeSecretModal()">✕</button>
@@ -1140,14 +1139,14 @@
         <div class="mini-frames-column">
           <div class="vintage-mini-frame jason-frame">
             <div class="mini-photo-slot">
-              <img class="jason-crop" src="jason.jpg" alt="Mini Jason" onerror="this.style.display='none'; this.parentElement.innerHTML='<span style=&quot;font-size:0.7rem;color:#7a6855;padding:6px;&quot;>Sube jason.jpg</span>';">
+              <img src="Mini%20Jason.jpeg" alt="Mini Jason">
             </div>
             <span class="mini-frame-caption">Mini Jason ♥</span>
           </div>
 
           <div class="vintage-mini-frame amira-frame">
             <div class="mini-photo-slot">
-              <img class="amira-crop" src="amira.jpg" alt="Mini Amira" onerror="this.style.display='none'; this.parentElement.innerHTML='<span style=&quot;font-size:0.7rem;color:#7a6855;padding:6px;&quot;>Sube amira.jpg</span>';">
+              <img src="Mini%20Amira.jpeg" alt="Mini Amira">
             </div>
             <span class="mini-frame-caption">Mini Amira ♥</span>
           </div>
@@ -1158,9 +1157,15 @@
       <h2 class="secret-song-title">Algo me gusta de ti</h2>
       <p class="secret-song-artist">Wisin &amp; Yandel</p>
 
-      <div class="secret-player-box" id="secret-spotify-container"></div>
+      <button class="secret-control-btn" id="secret-play-btn" onclick="toggleSecretSong()">
+        <span id="secret-btn-icon">■</span>
+        <span id="secret-btn-label">Detener canción</span>
+      </button>
     </div>
   </div>
+
+  <!-- ELEMENTO DE AUDIO NATIVO -->
+  <audio id="audio-player" preload="metadata"></audio>
 
   <script>
     const TRACKS = {
@@ -1176,17 +1181,18 @@
       ]
     };
 
-    // Tus 7 enlaces exactos de Spotify (sin anuncios)
-    const SPOTIFY_SONGS = {
-      a1: { title: 'Volví a nacer', artist: 'Carlos Vives', sp: '6Al0Kpd4VrRZ0Z4kTThNPa' },
-      a2: { title: 'Nota de amor', artist: 'Wisin, Carlos Vives ft. Daddy Yankee', sp: '4YW2Fr25fHwUt6qgvM1iE1' },
-      a3: { title: 'Luna', artist: 'Zoé', sp: '7b3k8I1fncAzbk9PHnLkbX' },
-      b1: { title: 'Iris', artist: 'Goo Goo Dolls', sp: '6Qyc6fS4DsZjB2mRW9DsQs' },
-      b2: { title: 'Yo te voy a amar', artist: 'Los Vásquez', sp: '6LViSGsbavDftd81P650bb' },
-      b3: { title: "Don't Let Me Go", artist: 'Cigarettes After Sex', sp: '0nEGX81PCOQyGsXmllrOjI' },
-      secret: { title: 'Algo me gusta de ti', artist: 'Wisin & Yandel', sp: '3nDNXKBb5fRTuQXpeowWTT' }
+    // Nombres exactos de tus archivos MP3 descargados
+    const MP3_SONGS = {
+      a1: { title: 'Volví a nacer', artist: 'Carlos Vives', file: 'Volví a Nacer (Versión Original).mp3' },
+      a2: { title: 'Nota de amor', artist: 'Wisin, Carlos Vives ft. Daddy Yankee', file: 'Wisin, Carlos Vives - Nota de Amor (Audio) ft. Daddy Yankee.mp3' },
+      a3: { title: 'Luna', artist: 'Zoé', file: 'Zoé - Luna (MTV Unplugged).mp3' },
+      b1: { title: 'Iris', artist: 'Goo Goo Dolls', file: 'Iris.mp3' },
+      b2: { title: 'Yo te voy a amar', artist: 'Los Vásquez', file: 'Los Vasquez - Yo te voy a amar (acustico).mp3' },
+      b3: { title: "Don't Let Me Go", artist: 'Cigarettes After Sex', file: "Don't Let Me Go - Cigarettes After Sex.mp3" },
+      secret: { title: 'Algo me gusta de ti', artist: 'Wisin & Yandel', file: 'Wisin & Yandel - Algo Me Gusta De Ti (Visualizer).mp3' }
     };
 
+    const audio = document.getElementById('audio-player');
     let currentSide = 'A';
     let currentTrackKey = null;
 
@@ -1269,7 +1275,7 @@
       const list = TRACKS[currentSide];
 
       container.innerHTML = list.map(track => {
-        const isCurrent = currentTrackKey === track.id;
+        const isCurrent = currentTrackKey === track.id && !audio.paused;
         return `
           <div class="track-item ${isCurrent ? 'active' : ''}" onclick="toggleTrack('${track.id}')">
             <div class="track-left">
@@ -1286,65 +1292,92 @@
     }
 
     function toggleTrack(trackKey) {
-      if (currentTrackKey === trackKey) {
+      if (currentTrackKey === trackKey && !audio.paused) {
         stopPlayback();
         return;
       }
 
-      const song = SPOTIFY_SONGS[trackKey];
+      const song = MP3_SONGS[trackKey];
       if (!song) return;
 
       currentTrackKey = trackKey;
-      document.getElementById('cassette-now-label').innerText = `${song.title} · ${song.artist}`;
-      document.getElementById('player-status-text').innerText = `Cargando en Spotify: ${song.title}`;
-      document.getElementById('cassette-body').classList.add('playing');
-      document.getElementById('equalizer-bars').classList.add('animating');
-
-      document.getElementById('secret-spotify-container').innerHTML = '';
-
-      document.getElementById('main-spotify-container').innerHTML = `
-        <iframe
-          src="https://open.spotify.com/embed/track/${song.sp}?utm_source=generator&theme=0"
-          allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-          loading="lazy">
-        </iframe>
-      `;
-
-      renderTracklist();
+      audio.src = encodeURIComponent(song.file);
+      audio.play().then(() => {
+        document.getElementById('cassette-now-label').innerText = `${song.title} · ${song.artist}`;
+        document.getElementById('player-status-text').innerText = `Reproduciendo: ${song.title}`;
+        document.getElementById('cassette-body').classList.add('playing');
+        document.getElementById('equalizer-bars').classList.add('animating');
+        renderTracklist();
+      }).catch(() => {
+        document.getElementById('player-status-text').innerText = `Falta subir: ${song.file}`;
+        currentTrackKey = null;
+        renderTracklist();
+      });
     }
 
     function stopPlayback() {
+      audio.pause();
+      audio.currentTime = 0;
       currentTrackKey = null;
       document.getElementById('cassette-now-label').innerText = 'Toca una canción abajo para darle play';
       document.getElementById('player-status-text').innerText = 'Reproducción detenida';
+      document.getElementById('progress-fill').style.width = '0%';
+      document.getElementById('time-display').innerText = '0:00';
       document.getElementById('cassette-body').classList.remove('playing');
       document.getElementById('equalizer-bars').classList.remove('animating');
-      document.getElementById('main-spotify-container').innerHTML = `
-        <div style="height: 100%; display: flex; align-items: center; justify-content: center; color: #766b60; font-size: 0.76rem;">
-          Reproductor detenido · Elige una pista arriba
-        </div>
-      `;
       renderTracklist();
     }
 
     function openSecretModal() {
-      stopPlayback();
-      document.getElementById('cassette-body').classList.add('playing');
+      const song = MP3_SONGS.secret;
+      currentTrackKey = 'secret';
+      audio.src = encodeURIComponent(song.file);
       document.getElementById('secret-modal').classList.add('open');
 
-      document.getElementById('secret-spotify-container').innerHTML = `
-        <iframe
-          src="https://open.spotify.com/embed/track/${SPOTIFY_SONGS.secret.sp}?utm_source=generator&theme=0"
-          allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-          loading="lazy">
-        </iframe>
-      `;
+      audio.play().then(() => {
+        document.getElementById('cassette-body').classList.add('playing');
+        document.getElementById('secret-btn-icon').innerText = '■';
+        document.getElementById('secret-btn-label').innerText = 'Detener canción';
+        renderTracklist();
+      }).catch(() => {
+        document.getElementById('secret-btn-icon').innerText = '▶';
+        document.getElementById('secret-btn-label').innerText = `Falta subir ${song.file}`;
+      });
+    }
+
+    function toggleSecretSong() {
+      if (currentTrackKey === 'secret' && !audio.paused) {
+        audio.pause();
+        audio.currentTime = 0;
+        document.getElementById('cassette-body').classList.remove('playing');
+        document.getElementById('secret-btn-icon').innerText = '▶';
+        document.getElementById('secret-btn-label').innerText = 'Reproducir canción';
+      } else {
+        openSecretModal();
+      }
     }
 
     function closeSecretModal() {
       document.getElementById('secret-modal').classList.remove('open');
-      document.getElementById('secret-spotify-container').innerHTML = '';
-      document.getElementById('cassette-body').classList.remove('playing');
+      stopPlayback();
+    }
+
+    audio.addEventListener('timeupdate', () => {
+      if (!audio.duration) return;
+      const pct = (audio.currentTime / audio.duration) * 100;
+      document.getElementById('progress-fill').style.width = `${pct}%`;
+      const mins = Math.floor(audio.currentTime / 60);
+      const secs = Math.floor(audio.currentTime % 60).toString().padStart(2, '0');
+      document.getElementById('time-display').innerText = `${mins}:${secs}`;
+    });
+
+    audio.addEventListener('ended', stopPlayback);
+
+    function seekAudio(e) {
+      if (!audio.duration) return;
+      const rect = e.currentTarget.getBoundingClientRect();
+      const ratio = (e.clientX - rect.left) / rect.width;
+      audio.currentTime = ratio * audio.duration;
     }
 
     renderTracklist();

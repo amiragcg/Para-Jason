@@ -35,13 +35,19 @@
       position: relative;
     }
 
+    .icon-svg {
+      display: inline-block;
+      vertical-align: middle;
+      flex-shrink: 0;
+    }
+
     /* =========================================
-       PANTALLA 1: SOBRE CERRADO INICIAL
+       PANTALLA 1: SOBRE ILUSTRADO INICIAL
        ========================================= */
     #envelope-screen {
       position: fixed;
       inset: 0;
-      background: radial-gradient(circle at center, #fbf6ee 0%, #f0e4d3 100%);
+      background: radial-gradient(circle at center, #fdfaf5 0%, #f4eadb 100%);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -62,7 +68,7 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 22px;
+      gap: 16px;
       user-select: none;
       transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
     }
@@ -71,69 +77,19 @@
       transform: translateY(-6px) scale(1.03);
     }
 
-    .envelope-box {
-      width: 225px;
-      height: 152px;
-      background: linear-gradient(145deg, #eadac2 0%, #dcc6a7 100%);
-      border-radius: 10px;
-      position: relative;
-      box-shadow: 0 22px 45px rgba(74, 56, 38, 0.16), inset 0 1px 1px rgba(255,255,255,0.6);
-      overflow: hidden;
-      border: 1px solid #cbb28f;
-    }
-
-    .envelope-box::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      clip-path: polygon(0 0, 50% 58%, 100% 0);
-      background-color: #e3cfb2;
-      border-bottom: 1px solid rgba(155, 130, 98, 0.35);
-      z-index: 2;
-    }
-
-    .envelope-box::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      clip-path: polygon(0 100%, 50% 48%, 100% 100%);
-      background: #d5be9d;
-      z-index: 1;
-    }
-
-    .envelope-flowers-svg {
-      position: absolute;
-      top: 8px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 115px;
-      height: 88px;
-      z-index: 3;
-      pointer-events: none;
-    }
-
-    .wax-seal {
-      position: absolute;
-      top: 56%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      background: radial-gradient(circle at 35% 35%, #c7a6bc, #9c7991);
-      box-shadow: 0 4px 10px rgba(80, 50, 70, 0.3), inset 0 2px 3px rgba(255,255,255,0.45);
-      z-index: 4;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #f9eff5;
-      font-size: 13px;
+    .custom-envelope-art {
+      width: 280px;
+      max-width: 78vw;
+      height: auto;
+      mix-blend-mode: multiply;
+      filter: drop-shadow(0 14px 24px rgba(155, 86, 98, 0.14));
+      display: block;
     }
 
     .tap-label {
       font-family: 'Cormorant Garamond', serif;
       font-style: italic;
-      font-size: 1.38rem;
+      font-size: 1.42rem;
       color: var(--rose-deep);
       letter-spacing: 0.4px;
       animation: pulseText 2.2s infinite ease-in-out;
@@ -179,7 +135,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 36px 18px 94px;
+      padding: 36px 18px 104px;
       background:
         radial-gradient(circle at 12% 20%, rgba(235, 198, 206, 0.45) 0%, transparent 42%),
         radial-gradient(circle at 88% 80%, rgba(214, 224, 203, 0.5) 0%, transparent 45%),
@@ -241,11 +197,11 @@
       font-weight: 600;
       color: var(--ink);
       line-height: 1.08;
-      margin-bottom: 26px;
+      margin-bottom: 24px;
     }
 
     /* =========================================
-       CASSETTE BOTÁNICO
+       CASETE PERSONALIZADO (casete.jpeg)
        ========================================= */
     .cassette-container {
       display: flex;
@@ -254,195 +210,70 @@
       margin-bottom: 30px;
     }
 
-    .cassette-body {
+    .cassette-photo-card {
       width: 100%;
-      max-width: 485px;
-      aspect-ratio: 1.58 / 1;
-      background: linear-gradient(165deg, #c3cdb9 0%, #aab69f 100%);
+      max-width: 470px;
       border-radius: 18px;
-      padding: 18px 22px 14px;
-      box-shadow:
-        0 20px 38px rgba(56, 66, 48, 0.22),
-        inset 0 2px 2px rgba(255, 255, 255, 0.6),
-        inset 0 -3px 6px rgba(58, 69, 49, 0.25);
-      border: 1.5px solid #96a38a;
+      overflow: hidden;
       position: relative;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: 0 18px 36px rgba(138, 65, 82, 0.18);
+      border: 2px solid #eed6dc;
+      background: #f5ebe4;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
     }
 
-    .cassette-body.flipping {
+    .cassette-photo-card.flipping {
       transform: rotateY(180deg) scale(0.96);
     }
 
-    .screw {
-      position: absolute;
-      width: 12px;
-      height: 12px;
-      border-radius: 50%;
-      background: radial-gradient(circle at 35% 35%, #eef2ea, #87937c);
-      border: 1px solid #6e7a64;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .screw::after {
-      content: "+";
-      font-size: 9px;
-      color: #4c5644;
-      line-height: 1;
-    }
-    .screw.tl { top: 10px; left: 10px; }
-    .screw.tr { top: 10px; right: 10px; }
-    .screw.bl { bottom: 10px; left: 10px; }
-    .screw.br { bottom: 10px; right: 10px; }
-
-    .cassette-label {
-      background: #f8f2e7;
-      border-radius: 11px;
-      padding: 10px 14px 10px;
-      height: 75%;
-      border: 1px solid #dfd2be;
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      overflow: hidden;
+    .cassette-photo-card.playing {
+      animation: cassettePulse 2.4s ease-in-out infinite;
+      box-shadow: 0 20px 42px rgba(179, 75, 98, 0.28);
     }
 
-    .cassette-botanical-bg {
-      position: absolute;
-      inset: 0;
+    @keyframes cassettePulse {
+      0%, 100% { transform: scale(1) rotate(0deg); }
+      50% { transform: scale(1.015) rotate(-0.4deg); }
+    }
+
+    .cassette-photo-card img {
       width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 1;
+      height: auto;
+      display: block;
     }
 
-    .label-top-strip {
-      position: relative;
-      z-index: 2;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .side-badge {
+    .cassette-side-pill {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(51, 44, 38, 0.78);
+      backdrop-filter: blur(4px);
+      color: #fff;
       font-size: 0.68rem;
       font-weight: 800;
-      background: var(--sage-deep);
-      color: #fff;
-      padding: 2px 8px;
-      border-radius: 4px;
-      letter-spacing: 0.8px;
+      letter-spacing: 1px;
+      padding: 4px 10px;
+      border-radius: 99px;
+      text-transform: uppercase;
     }
 
-    .washi-tape-title {
-      background: rgba(235, 221, 198, 0.88);
-      border-left: 2px dashed rgba(175, 155, 125, 0.6);
-      border-right: 2px dashed rgba(175, 155, 125, 0.6);
-      padding: 1px 18px;
-      font-family: 'Caveat', cursive;
-      font-size: 1.32rem;
-      font-weight: 700;
-      color: var(--ink);
-      transform: rotate(-1deg);
-      box-shadow: 0 2px 5px rgba(0,0,0,0.04);
-    }
-
-    .tape-window {
-      position: relative;
-      z-index: 2;
-      background: #4e463f;
-      border-radius: 30px;
-      height: 54px;
-      margin: 4px 24px;
-      padding: 0 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      box-shadow: inset 0 3px 8px rgba(0,0,0,0.48);
-      border: 2px solid #d5c7b2;
-    }
-
-    .reel {
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      background: #f5efe6;
-      border: 3px dashed #7f7367;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 0 0 4px rgba(245, 239, 230, 0.22);
-    }
-
-    .reel::after {
-      content: "";
-      width: 12px;
-      height: 12px;
-      border-radius: 50%;
-      background: #4e463f;
-    }
-
-    .cassette-body.playing .reel {
-      animation: spinReel 2.6s linear infinite;
-    }
-
-    @keyframes spinReel {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
-    }
-
-    .tape-bridge {
-      flex: 1;
-      height: 22px;
-      margin: 0 12px;
-      background: linear-gradient(180deg, #2d2520 0%, #4b3a30 50%, #261f1b 100%);
-      border-radius: 3px;
-    }
-
-    .label-bottom-status {
-      position: relative;
-      z-index: 2;
+    .cassette-now-caption {
+      margin-top: 12px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--rose-deep);
+      background: #fdf2f4;
+      border: 1px solid #f0cfd6;
+      padding: 5px 14px;
+      border-radius: 99px;
       text-align: center;
-      font-size: 0.68rem;
-      font-weight: 700;
-      color: var(--sage-deep);
-      background: rgba(248, 242, 231, 0.85);
-      border-radius: 6px;
-      padding: 1px 8px;
-      align-self: center;
+      max-width: 90%;
     }
-
-    .cassette-bottom-trapezoid {
-      width: 64%;
-      height: 21%;
-      margin: 0 auto;
-      background: #929f86;
-      border-radius: 6px 6px 2px 2px;
-      display: flex;
-      align-items: center;
-      justify-content: space-around;
-      padding: 0 22px;
-      box-shadow: inset 0 2px 4px rgba(0,0,0,0.2);
-    }
-
-    .capstan-hole {
-      width: 11px;
-      height: 11px;
-      border-radius: 50%;
-      background: #3d4437;
-    }
-
-    .capstan-hole.square { border-radius: 2px; width: 10px; height: 10px; }
 
     .side-switcher {
       display: flex;
       gap: 10px;
-      margin-top: 16px;
+      margin-top: 14px;
       background: #efe6d8;
       padding: 4px;
       border-radius: 99px;
@@ -462,9 +293,9 @@
     }
 
     .side-btn.active {
-      background: var(--sage-deep);
+      background: var(--rose-deep);
       color: #ffffff;
-      box-shadow: 0 3px 10px rgba(76, 89, 68, 0.25);
+      box-shadow: 0 3px 10px rgba(179, 75, 98, 0.25);
     }
 
     /* =========================================
@@ -509,14 +340,14 @@
     }
 
     .track-item:hover {
-      border-color: var(--sage-dark);
+      border-color: var(--rose);
       transform: translateX(3px);
     }
 
     .track-item.active {
-      background: #f2f5ee;
-      border-color: var(--sage-deep);
-      box-shadow: 0 4px 12px rgba(76, 89, 68, 0.08);
+      background: #fdf4f6;
+      border-color: var(--rose-deep);
+      box-shadow: 0 4px 12px rgba(179, 75, 98, 0.08);
     }
 
     .track-left { display: flex; align-items: center; gap: 12px; }
@@ -552,14 +383,13 @@
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      font-size: 0.85rem;
       transition: 0.2s;
     }
 
     .track-item.active .play-circle-btn {
-      background: var(--sage-deep);
+      background: var(--rose-deep);
       color: #ffffff;
-      border-color: var(--sage-deep);
+      border-color: var(--rose-deep);
     }
 
     /* BARRA DE PROGRESO Y ESTADO DE AUDIO */
@@ -594,7 +424,7 @@
     .progress-fill {
       height: 100%;
       width: 0%;
-      background: var(--sage-deep);
+      background: var(--rose-deep);
       border-radius: 99px;
       transition: width 0.2s linear;
     }
@@ -608,7 +438,7 @@
 
     .equalizer span {
       width: 3px;
-      background: var(--sage-deep);
+      background: var(--rose-deep);
       border-radius: 2px;
       height: 4px;
     }
@@ -654,7 +484,10 @@
       font-size: 1.35rem;
       font-weight: 700;
       color: var(--rose-deep);
-      text-align: right;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 6px;
     }
 
     /* =========================================
@@ -691,7 +524,6 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 13px;
     }
 
     .secret-pill-text {
@@ -701,7 +533,7 @@
     }
 
     /* =========================================
-       MODAL SECRETO: RAMO + MINI JASON & MINI AMIRA + ALGO ME GUSTA DE TI
+       MODAL SECRETO: SNOOPY CON ROSAS + MINI FOTOS + CANCIÓN
        ========================================= */
     #secret-modal {
       position: fixed;
@@ -730,9 +562,9 @@
       background: linear-gradient(160deg, #fffaf6 0%, #fceef1 100%);
       border: 1.5px solid #ecc6ce;
       border-radius: 24px;
-      max-width: 490px;
+      max-width: 500px;
       width: 100%;
-      padding: 28px 24px;
+      padding: 28px 22px;
       text-align: center;
       box-shadow: 0 28px 60px rgba(0, 0, 0, 0.3);
       position: relative;
@@ -748,9 +580,12 @@
       right: 16px;
       background: transparent;
       border: none;
-      font-size: 1.35rem;
       color: var(--ink-muted);
       cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px;
     }
 
     .bouquet-and-frames {
@@ -763,16 +598,19 @@
       flex-wrap: wrap;
     }
 
-    .bouquet-realistic {
-      width: 175px;
-      height: 195px;
+    .snoopy-bouquet-img {
+      width: 195px;
+      max-width: 48%;
+      height: auto;
+      mix-blend-mode: multiply;
       animation: floatBouquet 3.2s ease-in-out infinite;
-      filter: drop-shadow(0 12px 20px rgba(110, 62, 70, 0.2));
+      filter: drop-shadow(0 10px 18px rgba(110, 62, 70, 0.16));
+      display: block;
     }
 
     @keyframes floatBouquet {
-      0%, 100% { transform: translateY(0) rotate(-2deg); }
-      50% { transform: translateY(-6px) rotate(2deg); }
+      0%, 100% { transform: translateY(0) rotate(-1.5deg); }
+      50% { transform: translateY(-6px) rotate(1.5deg); }
     }
 
     .mini-frames-column {
@@ -843,7 +681,10 @@
       font-weight: 700;
       color: var(--ink);
       margin-top: 5px;
-      display: block;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
     }
 
     .secret-song-badge {
@@ -896,25 +737,15 @@
 </head>
 <body>
 
-  <!-- PANTALLA 1: SOBRE CERRADO -->
+  <!-- PANTALLA 1: SOBRE ROSADO CON ROSA -->
   <div id="envelope-screen">
     <div class="envelope-wrapper" onclick="openEnvelope()">
-      <div class="envelope-box">
-        <svg class="envelope-flowers-svg" viewBox="0 0 120 90" fill="none">
-          <path d="M60 72 C55 48, 38 35, 32 22" stroke="#7c9473" stroke-width="2.5" stroke-linecap="round"/>
-          <path d="M60 72 C62 45, 62 30, 60 14" stroke="#6f8767" stroke-width="2.5" stroke-linecap="round"/>
-          <path d="M60 72 C68 48, 82 35, 90 24" stroke="#7c9473" stroke-width="2.5" stroke-linecap="round"/>
-          <circle cx="32" cy="22" r="9" fill="#eab3bf"/>
-          <circle cx="32" cy="22" r="4" fill="#d47388"/>
-          <circle cx="60" cy="15" r="11" fill="#f4cbd3"/>
-          <circle cx="60" cy="15" r="5" fill="#d97c8f"/>
-          <circle cx="90" cy="24" r="9" fill="#e59aaa"/>
-          <circle cx="90" cy="24" r="4" fill="#b8576d"/>
-          <circle cx="46" cy="30" r="6" fill="#f9e5d8"/>
-          <circle cx="75" cy="30" r="6" fill="#f9e5d8"/>
-        </svg>
-        <div class="wax-seal">♥</div>
-      </div>
+      <img
+        id="envelope-img"
+        class="custom-envelope-art"
+        src="sobre.jpeg"
+        alt="Sobre con flor"
+      />
       <div class="tap-label">Toca para abrir</div>
     </div>
   </div>
@@ -957,76 +788,15 @@
       <div class="header-kicker">PARA JASON · DE AMIRA</div>
       <h1 class="main-title">Canciones para ti</h1>
 
-      <!-- CASSETTE BOTÁNICO -->
+      <!-- CASETE PERSONALIZADO (casete.jpeg) -->
       <div class="cassette-container">
-        <div class="cassette-body" id="cassette-body">
-          <span class="screw tl"></span>
-          <span class="screw tr"></span>
-          <span class="screw bl"></span>
-          <span class="screw br"></span>
+        <div class="cassette-photo-card" id="cassette-card">
+          <span class="cassette-side-pill" id="cassette-side-badge">LADO A</span>
+          <img src="casete.jpeg" alt="My mix for you">
+        </div>
 
-          <div class="cassette-label">
-            <svg class="cassette-botanical-bg" viewBox="0 0 420 200" fill="none" preserveAspectRatio="none">
-              <path d="M26 175 C22 125, 25 75, 34 25" stroke="#899b7c" stroke-width="2" stroke-linecap="round"/>
-              <ellipse cx="18" cy="135" rx="9" ry="4" transform="rotate(-35 18 135)" fill="#9cb08e"/>
-              <ellipse cx="33" cy="115" rx="9" ry="4" transform="rotate(35 33 115)" fill="#9cb08e"/>
-              <ellipse cx="20" cy="85" rx="9" ry="4" transform="rotate(-35 20 85)" fill="#9cb08e"/>
-              <ellipse cx="36" cy="65" rx="9" ry="4" transform="rotate(35 36 65)" fill="#9cb08e"/>
-              <ellipse cx="25" cy="40" rx="8" ry="3.5" transform="rotate(-30 25 40)" fill="#9cb08e"/>
-
-              <path d="M394 175 C398 125, 395 75, 386 25" stroke="#899b7c" stroke-width="2" stroke-linecap="round"/>
-              <ellipse cx="402" cy="135" rx="9" ry="4" transform="rotate(35 402 135)" fill="#9cb08e"/>
-              <ellipse cx="387" cy="115" rx="9" ry="4" transform="rotate(-35 387 115)" fill="#9cb08e"/>
-              <ellipse cx="400" cy="85" rx="9" ry="4" transform="rotate(35 400 85)" fill="#9cb08e"/>
-              <ellipse cx="384" cy="65" rx="9" ry="4" transform="rotate(-35 384 65)" fill="#9cb08e"/>
-              <ellipse cx="395" cy="40" rx="8" ry="3.5" transform="rotate(30 395 40)" fill="#9cb08e"/>
-
-              <path d="M55 180 C85 162, 115 155, 145 156" stroke="#899b7c" stroke-width="1.8" stroke-linecap="round"/>
-              <ellipse cx="85" cy="160" rx="8" ry="3.5" transform="rotate(-25 85 160)" fill="#9cb08e"/>
-              <ellipse cx="115" cy="154" rx="8" ry="3.5" transform="rotate(-15 115 154)" fill="#9cb08e"/>
-
-              <path d="M365 180 C335 162, 305 155, 275 156" stroke="#899b7c" stroke-width="1.8" stroke-linecap="round"/>
-              <ellipse cx="335" cy="160" rx="8" ry="3.5" transform="rotate(25 335 160)" fill="#9cb08e"/>
-              <ellipse cx="305" cy="154" rx="8" ry="3.5" transform="rotate(15 305 154)" fill="#9cb08e"/>
-
-              <circle cx="182" cy="168" r="14" fill="#efd0ba"/>
-              <circle cx="182" cy="168" r="7" fill="#d99b7e"/>
-              <circle cx="163" cy="173" r="8" fill="#f5d5dc"/>
-
-              <polygon points="224,167 208,159 211,175" fill="#df8296"/>
-              <polygon points="224,167 240,159 237,175" fill="#df8296"/>
-              <path d="M222 168 L214 184 M226 168 L234 184" stroke="#df8296" stroke-width="3" stroke-linecap="round"/>
-              <circle cx="224" cy="167" r="4" fill="#c25b72"/>
-
-              <circle cx="65" cy="48" r="2" fill="#d2b48c"/>
-              <circle cx="355" cy="48" r="2" fill="#d2b48c"/>
-              <circle cx="135" cy="174" r="2" fill="#d2b48c"/>
-              <circle cx="285" cy="174" r="2" fill="#d2b48c"/>
-            </svg>
-
-            <div class="label-top-strip">
-              <span class="side-badge" id="cassette-side-badge">LADO A</span>
-              <div class="washi-tape-title">Para Jason ♥</div>
-              <span style="font-size: 0.68rem; font-weight: 700; color: #8c7e6a;">C-60</span>
-            </div>
-
-            <div class="tape-window">
-              <div class="reel"></div>
-              <div class="tape-bridge"></div>
-              <div class="reel"></div>
-            </div>
-
-            <div class="label-bottom-status" id="cassette-now-label">
-              Toca una canción abajo para darle play
-            </div>
-          </div>
-
-          <div class="cassette-bottom-trapezoid">
-            <span class="capstan-hole"></span>
-            <span class="capstan-hole square"></span>
-            <span class="capstan-hole square"></span>
-            <span class="capstan-hole"></span>
-          </div>
+        <div class="cassette-now-caption" id="cassette-now-label">
+          Toca una canción abajo para darle play
         </div>
 
         <div class="side-switcher">
@@ -1062,7 +832,12 @@
           <p class="liner-note-text">
             Amor de mi vida: Le hice un casete con canciones que me recuerdan a lindos momentos que hemos vivido juntos, solo puse algunas canciones, ya que no cabían todas las que he escuchado y me hacen pensar en usted.
           </p>
-          <div class="liner-note-sign">Con todo mi amor, Amira ♥</div>
+          <div class="liner-note-sign">
+            <span>Con todo mi amor, Amira</span>
+            <svg class="icon-svg" width="15" height="15" viewBox="0 0 24 24" fill="#b34b62">
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+            </svg>
+          </div>
         </div>
       </div>
     </div>
@@ -1070,85 +845,49 @@
 
   <!-- BOTÓN INFERIOR IZQUIERDO -->
   <button class="secret-pill-btn" onclick="openSecretModal()">
-    <span class="secret-heart-circle">♥</span>
+    <span class="secret-heart-circle">
+      <svg class="icon-svg" width="14" height="14" viewBox="0 0 24 24" fill="#ffffff">
+        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+      </svg>
+    </span>
     <span class="secret-pill-text">Hay algo más aquí</span>
   </button>
 
-  <!-- MODAL SECRETO: RAMO + MINI JASON & MINI AMIRA + ALGO ME GUSTA DE TI -->
+  <!-- MODAL SECRETO: SNOOPY CON ROSAS + MINI JASON & MINI AMIRA + ALGO ME GUSTA DE TI -->
   <div id="secret-modal" onclick="if(event.target === this) closeSecretModal()">
     <div class="secret-card">
-      <button class="close-secret-btn" onclick="closeSecretModal()">✕</button>
+      <button class="close-secret-btn" onclick="closeSecretModal()" aria-label="Cerrar">
+        <svg class="icon-svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <path d="M18 6L6 18M6 6l12 12"/>
+        </svg>
+      </button>
 
       <div class="bouquet-and-frames">
-        <svg class="bouquet-realistic" viewBox="0 0 210 230" fill="none">
-          <defs>
-            <linearGradient id="kraftPaper" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#dfc39d"/>
-              <stop offset="50%" stop-color="#cbb089"/>
-              <stop offset="100%" stop-color="#b4956b"/>
-            </linearGradient>
-            <radialGradient id="roseRealPink" cx="38%" cy="35%" r="65%">
-              <stop offset="0%" stop-color="#ffdce3"/>
-              <stop offset="52%" stop-color="#ea96a8"/>
-              <stop offset="100%" stop-color="#be5b72"/>
-            </radialGradient>
-            <radialGradient id="roseRealCream" cx="38%" cy="35%" r="65%">
-              <stop offset="0%" stop-color="#fffdf9"/>
-              <stop offset="60%" stop-color="#f5e3cf"/>
-              <stop offset="100%" stop-color="#d8b698"/>
-            </radialGradient>
-          </defs>
-
-          <polygon points="32,85 105,22 178,85 135,180 75,180" fill="#d3b48c" stroke="#b39268" stroke-width="1.5"/>
-          <path d="M92 175 L82 222 M100 175 L96 225 M108 175 L112 224 M116 175 L125 220" stroke="#5d7453" stroke-width="4" stroke-linecap="round"/>
-
-          <ellipse cx="52" cy="82" rx="22" ry="10" transform="rotate(-38 52 82)" fill="#77916c"/>
-          <ellipse cx="158" cy="82" rx="22" ry="10" transform="rotate(38 158 82)" fill="#77916c"/>
-          <ellipse cx="105" cy="36" rx="18" ry="9" fill="#6b8560"/>
-          <ellipse cx="75" cy="52" rx="16" ry="8" transform="rotate(-25 75 52)" fill="#89a37e"/>
-          <ellipse cx="135" cy="52" rx="16" ry="8" transform="rotate(25 135 52)" fill="#89a37e"/>
-
-          <circle cx="72" cy="86" r="27" fill="url(#roseRealPink)"/>
-          <path d="M56 86 C60 70, 84 70, 88 86 C84 100, 60 100, 56 86 Z" stroke="#b8546b" stroke-width="1.5" fill="none" opacity="0.6"/>
-          <circle cx="72" cy="86" r="10" fill="#c9657c" opacity="0.7"/>
-
-          <circle cx="138" cy="86" r="27" fill="url(#roseRealPink)"/>
-          <path d="M122 86 C126 70, 150 70, 154 86 C150 100, 126 100, 122 86 Z" stroke="#b8546b" stroke-width="1.5" fill="none" opacity="0.6"/>
-          <circle cx="138" cy="86" r="10" fill="#c9657c" opacity="0.7"/>
-
-          <circle cx="105" cy="64" r="26" fill="url(#roseRealCream)"/>
-          <circle cx="105" cy="64" r="12" fill="#e6c4a8" opacity="0.65"/>
-
-          <circle cx="105" cy="102" r="28" fill="url(#roseRealPink)"/>
-          <path d="M88 102 C93 84, 117 84, 122 102 C117 118, 93 118, 88 102 Z" stroke="#a8445b" stroke-width="1.6" fill="none" opacity="0.65"/>
-          <circle cx="105" cy="102" r="11" fill="#be566e"/>
-
-          <circle cx="62" cy="112" r="11" fill="#fffaf3"/>
-          <circle cx="62" cy="112" r="4" fill="#d9a87e"/>
-          <circle cx="148" cy="112" r="11" fill="#fffaf3"/>
-          <circle cx="148" cy="112" r="4" fill="#d9a87e"/>
-
-          <polygon points="38,112 105,134 172,112 134,185 76,185" fill="url(#kraftPaper)" stroke="#b39268" stroke-width="1.5"/>
-          <polygon points="38,112 105,134 92,185 76,185" fill="#c7a87e" opacity="0.65"/>
-
-          <path d="M77 166 Q105 176 133 166" stroke="#8c6d46" stroke-width="4.5" stroke-linecap="round"/>
-          <path d="M105 171 C90 160, 82 178, 105 171 C128 160, 120 178, 105 171 Z" stroke="#8c6d46" stroke-width="3" fill="none"/>
-          <path d="M103 172 L92 194 M107 172 L118 194" stroke="#8c6d46" stroke-width="3" stroke-linecap="round"/>
-        </svg>
+        <img class="snoopy-bouquet-img" src="snoopy.jpeg" alt="Snoopy con ramo de rosas">
 
         <div class="mini-frames-column">
           <div class="vintage-mini-frame jason-frame">
             <div class="mini-photo-slot">
               <img src="Mini%20Jason.jpeg" alt="Mini Jason">
             </div>
-            <span class="mini-frame-caption">Mini Jason ♥</span>
+            <span class="mini-frame-caption">
+              <span>Mini Jason</span>
+              <svg class="icon-svg" width="11" height="11" viewBox="0 0 24 24" fill="#b34b62">
+                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+              </svg>
+            </span>
           </div>
 
           <div class="vintage-mini-frame amira-frame">
             <div class="mini-photo-slot">
               <img src="Mini%20Amira.jpeg" alt="Mini Amira">
             </div>
-            <span class="mini-frame-caption">Mini Amira ♥</span>
+            <span class="mini-frame-caption">
+              <span>Mini Amira</span>
+              <svg class="icon-svg" width="11" height="11" viewBox="0 0 24 24" fill="#b34b62">
+                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+              </svg>
+            </span>
           </div>
         </div>
       </div>
@@ -1158,7 +897,11 @@
       <p class="secret-song-artist">Wisin &amp; Yandel</p>
 
       <button class="secret-control-btn" id="secret-play-btn" onclick="toggleSecretSong()">
-        <span id="secret-btn-icon">■</span>
+        <span id="secret-btn-icon">
+          <svg class="icon-svg" width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+            <rect x="5" y="5" width="14" height="14" rx="2"/>
+          </svg>
+        </span>
         <span id="secret-btn-label">Detener canción</span>
       </button>
     </div>
@@ -1168,6 +911,9 @@
   <audio id="audio-player" preload="metadata"></audio>
 
   <script>
+    const ICON_PLAY = `<svg class="icon-svg" width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>`;
+    const ICON_STOP = `<svg class="icon-svg" width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="5" width="14" height="14" rx="2"/></svg>`;
+
     const TRACKS = {
       A: [
         { id: 'a1', num: '01', title: 'Volví a nacer', artist: 'Carlos Vives' },
@@ -1181,7 +927,6 @@
       ]
     };
 
-    // Nombres exactos de tus archivos MP3 descargados
     const MP3_SONGS = {
       a1: { title: 'Volví a nacer', artist: 'Carlos Vives', file: 'Volví a Nacer (Versión Original).mp3' },
       a2: { title: 'Nota de amor', artist: 'Wisin, Carlos Vives ft. Daddy Yankee', file: 'Wisin, Carlos Vives - Nota de Amor (Audio) ft. Daddy Yankee.mp3' },
@@ -1257,7 +1002,7 @@
       if (currentSide === side) return;
       currentSide = side;
 
-      const cassette = document.getElementById('cassette-body');
+      const cassette = document.getElementById('cassette-card');
       cassette.classList.add('flipping');
       setTimeout(() => {
         document.getElementById('cassette-side-badge').innerText = `LADO ${side}`;
@@ -1285,7 +1030,7 @@
                 <span class="track-artist">${track.artist}</span>
               </div>
             </div>
-            <div class="play-circle-btn" title="${isCurrent ? 'Detener' : 'Reproducir'}">${isCurrent ? '■' : '▶'}</div>
+            <div class="play-circle-btn" title="${isCurrent ? 'Detener' : 'Reproducir'}">${isCurrent ? ICON_STOP : ICON_PLAY}</div>
           </div>
         `;
       }).join('');
@@ -1305,7 +1050,7 @@
       audio.play().then(() => {
         document.getElementById('cassette-now-label').innerText = `${song.title} · ${song.artist}`;
         document.getElementById('player-status-text').innerText = `Reproduciendo: ${song.title}`;
-        document.getElementById('cassette-body').classList.add('playing');
+        document.getElementById('cassette-card').classList.add('playing');
         document.getElementById('equalizer-bars').classList.add('animating');
         renderTracklist();
       }).catch(() => {
@@ -1323,7 +1068,7 @@
       document.getElementById('player-status-text').innerText = 'Reproducción detenida';
       document.getElementById('progress-fill').style.width = '0%';
       document.getElementById('time-display').innerText = '0:00';
-      document.getElementById('cassette-body').classList.remove('playing');
+      document.getElementById('cassette-card').classList.remove('playing');
       document.getElementById('equalizer-bars').classList.remove('animating');
       renderTracklist();
     }
@@ -1335,12 +1080,12 @@
       document.getElementById('secret-modal').classList.add('open');
 
       audio.play().then(() => {
-        document.getElementById('cassette-body').classList.add('playing');
-        document.getElementById('secret-btn-icon').innerText = '■';
+        document.getElementById('cassette-card').classList.add('playing');
+        document.getElementById('secret-btn-icon').innerHTML = ICON_STOP;
         document.getElementById('secret-btn-label').innerText = 'Detener canción';
         renderTracklist();
       }).catch(() => {
-        document.getElementById('secret-btn-icon').innerText = '▶';
+        document.getElementById('secret-btn-icon').innerHTML = ICON_PLAY;
         document.getElementById('secret-btn-label').innerText = `Falta subir ${song.file}`;
       });
     }
@@ -1349,8 +1094,8 @@
       if (currentTrackKey === 'secret' && !audio.paused) {
         audio.pause();
         audio.currentTime = 0;
-        document.getElementById('cassette-body').classList.remove('playing');
-        document.getElementById('secret-btn-icon').innerText = '▶';
+        document.getElementById('cassette-card').classList.remove('playing');
+        document.getElementById('secret-btn-icon').innerHTML = ICON_PLAY;
         document.getElementById('secret-btn-label').innerText = 'Reproducir canción';
       } else {
         openSecretModal();

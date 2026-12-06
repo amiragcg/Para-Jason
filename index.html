@@ -42,7 +42,7 @@
     }
 
     /* =========================================
-       PANTALLA 1: SOBRE ILUSTRADO INICIAL
+       PANTALLA 1: SOBRE ILUSTRADO RECORTADO
        ========================================= */
     #envelope-screen {
       position: fixed;
@@ -68,7 +68,7 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 16px;
+      gap: 14px;
       user-select: none;
       transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
     }
@@ -77,12 +77,21 @@
       transform: translateY(-6px) scale(1.03);
     }
 
+    .envelope-crop-box {
+      width: 265px;
+      height: 235px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
     .custom-envelope-art {
-      width: 280px;
-      max-width: 78vw;
-      height: auto;
+      width: 112%;
+      height: 112%;
+      object-fit: contain;
       mix-blend-mode: multiply;
-      filter: drop-shadow(0 14px 24px rgba(155, 86, 98, 0.14));
+      filter: contrast(1.04) drop-shadow(0 12px 20px rgba(155, 86, 98, 0.14));
       display: block;
     }
 
@@ -201,7 +210,7 @@
     }
 
     /* =========================================
-       CASETE PERSONALIZADO (casete.jpeg)
+       CASETE 3D GIRATORIO + RECORTE SIN BORDES
        ========================================= */
     .cassette-container {
       display: flex;
@@ -210,55 +219,219 @@
       margin-bottom: 30px;
     }
 
-    .cassette-photo-card {
+    .cassette-scene {
       width: 100%;
-      max-width: 470px;
+      max-width: 455px;
+      aspect-ratio: 1.56 / 1;
+      perspective: 1200px;
+    }
+
+    .cassette-flipper {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.75s cubic-bezier(0.34, 1.35, 0.64, 1);
+    }
+
+    .cassette-flipper.is-side-b {
+      transform: rotateY(180deg);
+    }
+
+    .cassette-scene.playing .cassette-flipper {
+      animation: cassetteFloat 2.4s ease-in-out infinite;
+    }
+
+    .cassette-scene.playing .cassette-flipper.is-side-b {
+      animation: cassetteFloatB 2.4s ease-in-out infinite;
+    }
+
+    @keyframes cassetteFloat {
+      0%, 100% { transform: rotateY(0deg) scale(1); }
+      50% { transform: rotateY(0deg) scale(1.018); }
+    }
+
+    @keyframes cassetteFloatB {
+      0%, 100% { transform: rotateY(180deg) scale(1); }
+      50% { transform: rotateY(180deg) scale(1.018); }
+    }
+
+    .cassette-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
       border-radius: 18px;
       overflow: hidden;
-      position: relative;
-      box-shadow: 0 18px 36px rgba(138, 65, 82, 0.18);
-      border: 2px solid #eed6dc;
-      background: #f5ebe4;
-      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+      box-shadow: 0 18px 34px rgba(138, 65, 82, 0.22);
+      border: 2px solid #e6bfc8;
     }
 
-    .cassette-photo-card.flipping {
-      transform: rotateY(180deg) scale(0.96);
+    /* CARA A: TU FOTO DEL CASETE RECORTADA SIN PARED */
+    .cassette-front {
+      background: #f4b7c7;
     }
 
-    .cassette-photo-card.playing {
-      animation: cassettePulse 2.4s ease-in-out infinite;
-      box-shadow: 0 20px 42px rgba(179, 75, 98, 0.28);
-    }
-
-    @keyframes cassettePulse {
-      0%, 100% { transform: scale(1) rotate(0deg); }
-      50% { transform: scale(1.015) rotate(-0.4deg); }
-    }
-
-    .cassette-photo-card img {
+    .cassette-front img {
       width: 100%;
-      height: auto;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 49%;
+      transform: scale(1.15);
       display: block;
+    }
+
+    /* CARA B: REVERSO ROSADO A JUEGO AL DARSE VUELTA */
+    .cassette-back {
+      transform: rotateY(180deg);
+      background: linear-gradient(155deg, #f7c3d0 0%, #eca4b7 100%);
+      padding: 16px 20px 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow:
+        0 18px 34px rgba(138, 65, 82, 0.22),
+        inset 0 2px 3px rgba(255, 255, 255, 0.65),
+        inset 0 -3px 6px rgba(150, 62, 84, 0.25);
+    }
+
+    .back-label-box {
+      background: #fff9f6;
+      border-radius: 11px;
+      padding: 10px 14px;
+      height: 75%;
+      border: 1px solid #e8c7cf;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .back-stripe-top {
+      height: 8px;
+      background: repeating-linear-gradient(90deg, #b884b6 0 18px, #d5a6d3 18px 36px);
+      border-radius: 4px;
+      opacity: 0.65;
+    }
+
+    .back-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .back-side-tag {
+      background: var(--rose-deep);
+      color: #fff;
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: 4px;
+      letter-spacing: 0.9px;
+    }
+
+    .back-handwriting {
+      font-family: 'Caveat', cursive;
+      font-size: 1.38rem;
+      font-weight: 700;
+      color: var(--rose-deep);
+    }
+
+    .back-window {
+      background: #4e3b41;
+      border-radius: 28px;
+      height: 52px;
+      margin: 2px 22px;
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: inset 0 3px 8px rgba(0,0,0,0.45);
+      border: 2px solid #e4c2cb;
+    }
+
+    .back-reel {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: #fff7f9;
+      border: 3px dashed #966674;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .back-reel::after {
+      content: "";
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: #4e3b41;
+    }
+
+    .cassette-scene.playing .back-reel {
+      animation: spinReel 2.5s linear infinite;
+    }
+
+    @keyframes spinReel {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .back-tape {
+      flex: 1;
+      height: 20px;
+      margin: 0 12px;
+      background: linear-gradient(180deg, #2d2024 0%, #4d353c 50%, #261b1e 100%);
+      border-radius: 3px;
+    }
+
+    .back-tracks-mini {
+      text-align: center;
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+    }
+
+    .back-bottom-trapezoid {
+      width: 64%;
+      height: 20%;
+      margin: 0 auto;
+      background: #df8fa4;
+      border-radius: 6px 6px 2px 2px;
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      padding: 0 22px;
+      box-shadow: inset 0 2px 4px rgba(0,0,0,0.18);
+    }
+
+    .back-hole {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #5c313d;
     }
 
     .cassette-side-pill {
       position: absolute;
-      top: 12px;
-      left: 12px;
+      top: 10px;
+      left: 10px;
       background: rgba(51, 44, 38, 0.78);
       backdrop-filter: blur(4px);
       color: #fff;
-      font-size: 0.68rem;
+      font-size: 0.66rem;
       font-weight: 800;
       letter-spacing: 1px;
-      padding: 4px 10px;
+      padding: 3px 10px;
       border-radius: 99px;
       text-transform: uppercase;
+      z-index: 3;
     }
 
     .cassette-now-caption {
-      margin-top: 12px;
+      margin-top: 14px;
       font-size: 0.78rem;
       font-weight: 600;
       color: var(--rose-deep);
@@ -267,13 +440,13 @@
       padding: 5px 14px;
       border-radius: 99px;
       text-align: center;
-      max-width: 90%;
+      max-width: 92%;
     }
 
     .side-switcher {
       display: flex;
       gap: 10px;
-      margin-top: 14px;
+      margin-top: 12px;
       background: #efe6d8;
       padding: 4px;
       border-radius: 99px;
@@ -533,7 +706,7 @@
     }
 
     /* =========================================
-       MODAL SECRETO: SNOOPY CON ROSAS + MINI FOTOS + CANCIÓN
+       MODAL SECRETO: SNOOPY RECORTADO + MINI FOTOS
        ========================================= */
     #secret-modal {
       position: fixed;
@@ -592,19 +765,28 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 14px;
+      gap: 12px;
       width: 100%;
       margin-top: 6px;
       flex-wrap: wrap;
     }
 
-    .snoopy-bouquet-img {
-      width: 195px;
-      max-width: 48%;
-      height: auto;
-      mix-blend-mode: multiply;
+    .snoopy-crop-box {
+      width: 190px;
+      height: 215px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       animation: floatBouquet 3.2s ease-in-out infinite;
-      filter: drop-shadow(0 10px 18px rgba(110, 62, 70, 0.16));
+    }
+
+    .snoopy-bouquet-img {
+      width: 106%;
+      height: 106%;
+      object-fit: contain;
+      mix-blend-mode: multiply;
+      filter: contrast(1.06) drop-shadow(0 8px 14px rgba(110, 62, 70, 0.16));
       display: block;
     }
 
@@ -737,15 +919,17 @@
 </head>
 <body>
 
-  <!-- PANTALLA 1: SOBRE ROSADO CON ROSA -->
+  <!-- PANTALLA 1: SOBRE ROSADO RECORTADO -->
   <div id="envelope-screen">
     <div class="envelope-wrapper" onclick="openEnvelope()">
-      <img
-        id="envelope-img"
-        class="custom-envelope-art"
-        src="sobre.jpeg"
-        alt="Sobre con flor"
-      />
+      <div class="envelope-crop-box">
+        <img
+          id="envelope-img"
+          class="custom-envelope-art"
+          src="sobre.jpeg"
+          alt="Sobre con flor"
+        />
+      </div>
       <div class="tap-label">Toca para abrir</div>
     </div>
   </div>
@@ -788,11 +972,45 @@
       <div class="header-kicker">PARA JASON · DE AMIRA</div>
       <h1 class="main-title">Canciones para ti</h1>
 
-      <!-- CASETE PERSONALIZADO (casete.jpeg) -->
+      <!-- CASETE 3D (GIRA AL CAMBIAR DE LADO) -->
       <div class="cassette-container">
-        <div class="cassette-photo-card" id="cassette-card">
-          <span class="cassette-side-pill" id="cassette-side-badge">LADO A</span>
-          <img src="casete.jpeg" alt="My mix for you">
+        <div class="cassette-scene" id="cassette-scene">
+          <div class="cassette-flipper" id="cassette-flipper">
+            <!-- CARA A: TU FOTO DEL CASETE SIN BORDES -->
+            <div class="cassette-face cassette-front">
+              <span class="cassette-side-pill">LADO A</span>
+              <img src="casete.jpeg" alt="My mix for you">
+            </div>
+
+            <!-- CARA B: REVERSO QUE APARECE AL DARSE VUELTA -->
+            <div class="cassette-face cassette-back">
+              <div class="back-label-box">
+                <div class="back-stripe-top"></div>
+                <div class="back-header-row">
+                  <span class="back-side-tag">LADO B</span>
+                  <span class="back-handwriting">Para Jason ♥</span>
+                  <span style="font-size: 0.68rem; font-weight: 800; color: #9c6a78;">C-60</span>
+                </div>
+
+                <div class="back-window">
+                  <div class="back-reel"></div>
+                  <div class="back-tape"></div>
+                  <div class="back-reel"></div>
+                </div>
+
+                <div class="back-tracks-mini">
+                  01. Iris · 02. Yo te voy a amar · 03. Don't Let Me Go
+                </div>
+              </div>
+
+              <div class="back-bottom-trapezoid">
+                <span class="back-hole"></span>
+                <span class="back-hole"></span>
+                <span class="back-hole"></span>
+                <span class="back-hole"></span>
+              </div>
+            </div>
+          </div>
         </div>
 
         <div class="cassette-now-caption" id="cassette-now-label">
@@ -853,7 +1071,7 @@
     <span class="secret-pill-text">Hay algo más aquí</span>
   </button>
 
-  <!-- MODAL SECRETO: SNOOPY CON ROSAS + MINI JASON & MINI AMIRA + ALGO ME GUSTA DE TI -->
+  <!-- MODAL SECRETO: SNOOPY RECORTADO + MINI JASON & MINI AMIRA + ALGO ME GUSTA DE TI -->
   <div id="secret-modal" onclick="if(event.target === this) closeSecretModal()">
     <div class="secret-card">
       <button class="close-secret-btn" onclick="closeSecretModal()" aria-label="Cerrar">
@@ -863,7 +1081,9 @@
       </button>
 
       <div class="bouquet-and-frames">
-        <img class="snoopy-bouquet-img" src="snoopy.jpeg" alt="Snoopy con ramo de rosas">
+        <div class="snoopy-crop-box">
+          <img class="snoopy-bouquet-img" src="snoopy.jpeg" alt="Snoopy con ramo de rosas">
+        </div>
 
         <div class="mini-frames-column">
           <div class="vintage-mini-frame jason-frame">
@@ -1002,12 +1222,12 @@
       if (currentSide === side) return;
       currentSide = side;
 
-      const cassette = document.getElementById('cassette-card');
-      cassette.classList.add('flipping');
-      setTimeout(() => {
-        document.getElementById('cassette-side-badge').innerText = `LADO ${side}`;
-        cassette.classList.remove('flipping');
-      }, 220);
+      const flipper = document.getElementById('cassette-flipper');
+      if (side === 'B') {
+        flipper.classList.add('is-side-b');
+      } else {
+        flipper.classList.remove('is-side-b');
+      }
 
       document.getElementById('btn-side-A').className = side === 'A' ? 'side-btn active' : 'side-btn';
       document.getElementById('btn-side-B').className = side === 'B' ? 'side-btn active' : 'side-btn';
@@ -1050,7 +1270,7 @@
       audio.play().then(() => {
         document.getElementById('cassette-now-label').innerText = `${song.title} · ${song.artist}`;
         document.getElementById('player-status-text').innerText = `Reproduciendo: ${song.title}`;
-        document.getElementById('cassette-card').classList.add('playing');
+        document.getElementById('cassette-scene').classList.add('playing');
         document.getElementById('equalizer-bars').classList.add('animating');
         renderTracklist();
       }).catch(() => {
@@ -1068,7 +1288,7 @@
       document.getElementById('player-status-text').innerText = 'Reproducción detenida';
       document.getElementById('progress-fill').style.width = '0%';
       document.getElementById('time-display').innerText = '0:00';
-      document.getElementById('cassette-card').classList.remove('playing');
+      document.getElementById('cassette-scene').classList.remove('playing');
       document.getElementById('equalizer-bars').classList.remove('animating');
       renderTracklist();
     }
@@ -1080,7 +1300,7 @@
       document.getElementById('secret-modal').classList.add('open');
 
       audio.play().then(() => {
-        document.getElementById('cassette-card').classList.add('playing');
+        document.getElementById('cassette-scene').classList.add('playing');
         document.getElementById('secret-btn-icon').innerHTML = ICON_STOP;
         document.getElementById('secret-btn-label').innerText = 'Detener canción';
         renderTracklist();
@@ -1094,7 +1314,7 @@
       if (currentTrackKey === 'secret' && !audio.paused) {
         audio.pause();
         audio.currentTime = 0;
-        document.getElementById('cassette-card').classList.remove('playing');
+        document.getElementById('cassette-scene').classList.remove('playing');
         document.getElementById('secret-btn-icon').innerHTML = ICON_PLAY;
         document.getElementById('secret-btn-label').innerText = 'Reproducir canción';
       } else {

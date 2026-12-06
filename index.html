@@ -371,7 +371,6 @@
       color: #ffffff;
     }
 
-    /* Botón flotante superior para volver al menú de regalos */
     .back-to-hub-btn {
       display: inline-flex;
       align-items: center;
@@ -882,7 +881,7 @@
       gap: 6px;
     }
 
-    /* Botón secreto (solo visible dentro de Canciones) */
+    /* Botón secreto */
     .secret-pill-btn {
       position: fixed;
       bottom: 16px;
@@ -900,14 +899,8 @@
       transition: 0.25s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .secret-pill-btn.visible {
-      display: inline-flex;
-    }
-
-    .secret-pill-btn:hover {
-      transform: translateY(-3px) scale(1.03);
-      background: #fff5f7;
-    }
+    .secret-pill-btn.visible { display: inline-flex; }
+    .secret-pill-btn:hover { transform: translateY(-3px) scale(1.03); background: #fff5f7; }
 
     .secret-heart-circle {
       width: 28px;
@@ -920,11 +913,7 @@
       justify-content: center;
     }
 
-    .secret-pill-text {
-      font-size: 0.8rem;
-      font-weight: 700;
-      color: var(--rose-deep);
-    }
+    .secret-pill-text { font-size: 0.8rem; font-weight: 700; color: var(--rose-deep); }
 
     /* =========================================
        MODAL SECRETO: SNOOPY + MINI FOTOS
@@ -1105,7 +1094,7 @@
     }
 
     /* =========================================
-       VISTA B: REVISTA INTERACTIVA (FLIPBOOK)
+       VISTA B: REVISTA INTERACTIVA (18 PÁGINAS)
        ========================================= */
     #magazine-stage {
       min-height: 100vh;
@@ -1127,7 +1116,7 @@
 
     .book-wrapper {
       width: 100%;
-      max-width: 780px;
+      max-width: 790px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -1141,7 +1130,7 @@
         0 26px 55px rgba(56, 36, 30, 0.22),
         0 0 0 1px #dfd2c0;
       overflow: hidden;
-      min-height: 460px;
+      min-height: 465px;
       display: grid;
       grid-template-columns: 1fr 1fr;
       position: relative;
@@ -1153,7 +1142,6 @@
       grid-template-columns: 1fr;
     }
 
-    /* Pliegue central del libro */
     .book-spread:not(.single-cover)::after {
       content: "";
       position: absolute;
@@ -1162,7 +1150,7 @@
       left: 50%;
       width: 24px;
       transform: translateX(-50%);
-      background: linear-gradient(90deg, transparent 0%, rgba(45, 30, 22, 0.12) 50%, transparent 100%);
+      background: linear-gradient(90deg, transparent 0%, rgba(45, 30, 22, 0.14) 50%, transparent 100%);
       pointer-events: none;
       z-index: 4;
     }
@@ -1177,23 +1165,16 @@
     }
 
     .book-page {
-      padding: 26px 22px;
+      padding: 24px 20px;
       position: relative;
       display: flex;
       flex-direction: column;
       justify-content: center;
-      min-height: 440px;
+      min-height: 450px;
     }
 
-    .page-cream {
-      background: #f6f1e9;
-      color: var(--ink);
-    }
-
-    .page-burgundy {
-      background: var(--burgundy);
-      color: #f8efe6;
-    }
+    .page-cream { background: #f6f1e9; color: var(--ink); }
+    .page-burgundy { background: var(--burgundy); color: #f8efe6; }
 
     .page-burgundy-stripes {
       background: repeating-linear-gradient(
@@ -1219,46 +1200,60 @@
 
     .page-num-tag {
       position: absolute;
-      bottom: 10px;
-      font-size: 0.65rem;
+      bottom: 9px;
+      font-size: 0.64rem;
       font-weight: 700;
-      opacity: 0.6;
+      opacity: 0.65;
+      z-index: 3;
     }
-    .page-num-tag.left { left: 14px; }
-    .page-num-tag.right { right: 14px; }
+    .page-num-tag.left { left: 13px; }
+    .page-num-tag.right { right: 13px; }
 
-    /* Estilos interiores de las páginas de la revista */
-    .mag-bw-photo-box {
+    /* Slot inteligente para fotos: muestra la foto si existe en GitHub, o el marco con su nombre si aún no se sube */
+    .photo-slot-box {
       background: #e6dfd5;
       border: 1px dashed #bfb3a3;
-      filter: grayscale(100%) contrast(1.08);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       text-align: center;
       color: #6b6157;
-      font-size: 0.72rem;
-      padding: 10px;
+      font-size: 0.7rem;
+      font-weight: 600;
       overflow: hidden;
       position: relative;
     }
 
-    .mag-bw-photo-box img {
+    .photo-slot-box.bw {
+      filter: grayscale(100%) contrast(1.08);
+    }
+
+    .photo-slot-box img {
+      position: absolute;
+      inset: 0;
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
+      z-index: 2;
+    }
+
+    .photo-slot-box span {
+      padding: 6px;
+      line-height: 1.25;
+      z-index: 1;
     }
 
     .mag-title-editorial {
       font-family: 'Plus Jakarta Sans', sans-serif;
       font-weight: 800;
-      font-size: 2.25rem;
+      font-size: 2.2rem;
       line-height: 0.94;
       color: #9e2228;
       text-transform: uppercase;
       letter-spacing: -1px;
+      text-shadow: 0 2px 10px rgba(255, 255, 255, 0.75);
     }
 
     .mag-script-heading {
@@ -1271,10 +1266,9 @@
     .mag-body-serif {
       font-family: 'Cormorant Garamond', serif;
       font-size: 0.95rem;
-      line-height: 1.45;
+      line-height: 1.44;
     }
 
-    /* Marco corazón de encaje página 5 */
     .lace-heart-frame {
       width: 195px;
       height: 185px;
@@ -1285,7 +1279,6 @@
       justify-content: center;
     }
 
-    /* Carta As de corazones página 8 */
     .playing-card-ace {
       width: 215px;
       height: 305px;
@@ -1300,7 +1293,21 @@
       justify-content: space-between;
     }
 
-    /* Cuadrícula de 9 corazones página 12 */
+    /* Hoja arrancada de cuaderno página 14 */
+    .torn-note-sheet {
+      background: #fbf7f0;
+      width: 86%;
+      margin: 0 auto;
+      padding: 28px 18px 26px;
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.26);
+      position: relative;
+      border-top: 6px dashed #8b232a;
+      clip-path: polygon(
+        0% 0%, 100% 0%, 100% 96%,
+        92% 99%, 84% 95%, 75% 99%, 66% 96%, 57% 99%, 48% 95%, 39% 99%, 30% 96%, 21% 99%, 12% 95%, 4% 99%, 0% 96%
+      );
+    }
+
     .hearts-grid-9 {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -1328,12 +1335,11 @@
       margin-top: -4px;
     }
 
-    /* Controles inferiores para pasar página */
     .book-controls {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 16px;
+      gap: 14px;
       margin-top: 18px;
     }
 
@@ -1359,16 +1365,13 @@
       transform: translateY(-2px);
     }
 
-    .book-nav-btn:disabled {
-      opacity: 0.4;
-      cursor: default;
-    }
+    .book-nav-btn:disabled { opacity: 0.4; cursor: default; }
 
     .book-page-indicator {
       font-size: 0.8rem;
       font-weight: 700;
       color: var(--ink-muted);
-      min-width: 90px;
+      min-width: 105px;
       text-align: center;
     }
   </style>
@@ -1383,7 +1386,6 @@
       <img id="envelope-img" class="custom-envelope-art" src="sobre.jpeg" alt="Sobre con flor" />
     </div>
 
-    <!-- Pregunta inicial -->
     <div class="question-box" id="initial-question-box">
       <span class="question-kicker">PARA JASON · DE AMIRA</span>
       <h1 class="question-title">¿Quieres ir a tu regalo?</h1>
@@ -1393,7 +1395,6 @@
       </div>
     </div>
 
-    <!-- Respuesta dramática cuando presiona "No" -->
     <div class="cry-card" id="cry-box">
       <div class="cry-icon-circle">
         <svg class="icon-svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -1424,7 +1425,6 @@
       <p class="hub-subtitle">Preparé estas dos cositas pensando en nosotros</p>
 
       <div class="hub-cards-grid">
-        <!-- Opción 1: Nuestras canciones -->
         <div class="gift-choice-card" onclick="openSection('songs')">
           <div class="gift-preview-badge songs-badge">
             <svg class="icon-svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -1440,7 +1440,6 @@
           <span class="gift-card-cta">Escuchar casete</span>
         </div>
 
-        <!-- Opción 2: Nuestra revista -->
         <div class="gift-choice-card" onclick="openSection('magazine')">
           <div class="gift-preview-badge mag-badge">
             <svg class="icon-svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -1448,9 +1447,9 @@
               <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
             </svg>
           </div>
-          <span class="gift-card-kicker">EDICIÓN ESPECIAL · FLIPBOOK</span>
+          <span class="gift-card-kicker">18 PÁGINAS · EDICIÓN ESPECIAL</span>
           <h2 class="gift-card-title">Nuestra revista</h2>
-          <p class="gift-card-desc">Páginas con fotos, cartas y razones por las que te amo, hecha como un libro para ti.</p>
+          <p class="gift-card-desc">Páginas con nuestras fotos, cartas y razones por las que te amo, hecha como un libro para ti.</p>
           <span class="gift-card-cta">Abrir revista</span>
         </div>
       </div>
@@ -1474,7 +1473,6 @@
       <div class="header-kicker">PARA JASON · DE AMIRA</div>
       <h1 class="main-title">Canciones para ti</h1>
 
-      <!-- CASETE 3D -->
       <div class="cassette-container">
         <div class="cassette-scene" id="cassette-scene">
           <div class="cassette-flipper" id="cassette-flipper">
@@ -1632,7 +1630,7 @@
   </div>
 
   <!-- =========================================================
-       VISTA B: REVISTA INTERACTIVA (FLIPBOOK DE ANIVERSARIO)
+       VISTA B: REVISTA INTERACTIVA (18 PÁGINAS)
        ========================================================= -->
   <section id="magazine-stage">
     <div class="book-wrapper">
@@ -1648,10 +1646,8 @@
         </span>
       </div>
 
-      <!-- Contenedor donde se dibujan las páginas -->
       <div id="book-spread-container" class="book-spread single-cover"></div>
 
-      <!-- Navegación de páginas -->
       <div class="book-controls">
         <button class="book-nav-btn" id="prev-page-btn" onclick="changeSpread(-1)">
           <svg class="icon-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
@@ -1676,7 +1672,6 @@
   <audio id="audio-player" preload="metadata"></audio>
 
   <script>
-    // Transparencia real en blanco para sobre.jpeg y snoopy.jpeg
     function makeWhiteTransparent(imgId, threshold) {
       const img = document.getElementById(imgId);
       if (!img) return;
@@ -1709,9 +1704,6 @@
     makeWhiteTransparent('envelope-img', 240);
     makeWhiteTransparent('snoopy-img', 236);
 
-    /* =========================================
-       FLUJO DE PANTALLAS (SÍ / NO -> MENÚ -> REGALOS)
-       ========================================= */
     function answerNo() {
       document.getElementById('initial-question-box').style.display = 'none';
       document.getElementById('cry-box').classList.add('active');
@@ -1803,7 +1795,7 @@
     }
 
     /* =========================================
-       LÓGICA DEL REPRODUCTOR Y CASETE
+       REPRODUCTOR Y CASETE
        ========================================= */
     const ICON_PLAY = `<svg class="icon-svg" width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>`;
     const ICON_STOP = `<svg class="icon-svg" width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="5" width="14" height="14" rx="2"/></svg>`;
@@ -1953,8 +1945,18 @@
     }
 
     /* =========================================
-       REVISTA INTERACTIVA (FLIPBOOK DE 8 PLIEGOS)
+       REVISTA INTERACTIVA (18 PÁGINAS / 10 PLIEGOS)
        ========================================= */
+    // Helper: genera el cuadro de foto que carga automático fotoX.jpeg si existe en GitHub
+    function photoSlot(filename, caption, isBW = false, extraStyle = '') {
+      return `
+        <div class="photo-slot-box ${isBW ? 'bw' : ''}" style="${extraStyle}">
+          <span>${caption}<br><small style="opacity:0.75;">(${filename})</small></span>
+          <img src="${filename}" alt="${caption}" onerror="this.style.display='none'">
+        </div>
+      `;
+    }
+
     const REASONS_9 = [
       'Tu sonrisa',
       'Cómo me miras',
@@ -1968,21 +1970,17 @@
     ];
 
     const BOOK_SPREADS = [
-      // 0: PORTADA
+      // PLIEGO 0: PORTADA (2 fotos)
       {
         single: true,
         label: 'Portada',
         html: `
           <div class="book-page page-cream" style="align-items: center; text-align: center; padding: 36px 24px;">
-            <div class="mag-bw-photo-box" style="width: 118px; height: 112px; margin-bottom: 10px;">
-              <span>Foto 1<br>(B&amp;N)</span>
-            </div>
+            ${photoSlot('foto1.jpeg', 'Portada 1', true, 'width: 118px; height: 112px; margin-bottom: 10px;')}
 
             <div style="display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; margin: 2px 0;">
               <span style="font-family: 'Caveat', cursive; font-size: 1.25rem; color: var(--burgundy);">te amo</span>
-              <div class="mag-bw-photo-box" style="width: 118px; height: 112px;">
-                <span>Foto 2<br>(B&amp;N)</span>
-              </div>
+              ${photoSlot('foto2.jpeg', 'Portada 2', true, 'width: 118px; height: 112px;')}
               <span style="font-family: 'Caveat', cursive; font-size: 1.25rem; color: var(--burgundy);">mi vida</span>
             </div>
 
@@ -1997,16 +1995,14 @@
           </div>
         `
       },
-      // 1: EL ARTE DE AMARTE + CARTA QUERIDO JASON
+      // PLIEGO 1: PÁGS 2 - 3 (EL ARTE DE AMARTE + CARTA)
       {
         single: false,
         label: 'Págs. 2 – 3',
         html: `
           <div class="book-page page-cream" style="padding: 18px; justify-content: flex-end;">
-            <div style="position: absolute; inset: 16px; background: #e8ded1; border-radius: 6px; overflow: hidden; display: flex; align-items: center; justify-content: center; color: #7a6f64; font-size: 0.78rem;">
-              <span>Aquí irá nuestra foto favorita</span>
-            </div>
-            <div style="position: relative; z-index: 2; text-align: left; padding: 6px;">
+            ${photoSlot('foto3.jpeg', 'Foto principal', false, 'position: absolute; inset: 16px; border-radius: 6px;')}
+            <div style="position: relative; z-index: 3; text-align: left; padding: 6px;">
               <div class="mag-title-editorial">EL<br>ARTE DE<br>AMARTE</div>
             </div>
             <span class="page-num-tag left">2</span>
@@ -2030,7 +2026,7 @@
           </div>
         `
       },
-      // 2: FONDO ROJO CON RAYAS + MINI JASON + MINI AMIRA = NOSOTROS
+      // PLIEGO 2: PÁGS 4 - 5 (MINI JASON + MINI AMIRA = NOSOTROS)
       {
         single: false,
         label: 'Págs. 4 – 5',
@@ -2063,7 +2059,9 @@
                   </clipPath>
                 </defs>
                 <path d="M100 172 C100 172 22 120 22 64 C22 36 44 18 68 18 C84 18 95 27 100 37 C105 27 116 18 132 18 C156 18 178 36 178 64 C178 120 100 172 100 172 Z" fill="#e6dfd5" stroke="#fff7f0" stroke-width="7" stroke-dasharray="4 4"/>
-                <text x="100" y="96" text-anchor="middle" fill="#6b6157" font-size="11" font-family="Plus Jakarta Sans">Foto de nosotros</text>
+                <text x="100" y="92" text-anchor="middle" fill="#6b6157" font-size="11" font-weight="600" font-family="Plus Jakarta Sans">Foto de nosotros</text>
+                <text x="100" y="108" text-anchor="middle" fill="#6b6157" font-size="9" font-family="Plus Jakarta Sans">(foto4.jpeg)</text>
+                <image href="foto4.jpeg" x="15" y="12" width="170" height="165" preserveAspectRatio="xMidYMid slice" clip-path="url(#heartClipMag)" style="filter: grayscale(100%);" onerror="this.style.display='none'"/>
               </svg>
             </div>
             <div style="font-family: 'Caveat', cursive; font-size: 2.3rem; color: #fff8f0; margin-top: 8px;">Nosotros</div>
@@ -2071,7 +2069,7 @@
           </div>
         `
       },
-      // 3: NOTA CURSIVA + FOTO VERTICAL
+      // PLIEGO 3: PÁGS 6 - 7 (NOTA CURSIVA + FOTO VERTICAL)
       {
         single: false,
         label: 'Págs. 6 – 7',
@@ -2084,14 +2082,12 @@
           </div>
 
           <div class="book-page page-cream" style="padding: 22px;">
-            <div class="mag-bw-photo-box" style="width: 100%; height: 100%; min-height: 360px; filter: none; border-radius: 4px;">
-              <span>Aquí irá nuestra foto<br>caminando juntos</span>
-            </div>
+            ${photoSlot('foto5.jpeg', 'Caminando juntos', false, 'width: 100%; height: 100%; min-height: 365px; border-radius: 4px;')}
             <span class="page-num-tag right">7</span>
           </div>
         `
       },
-      // 4: CARTA AS DE CORAZONES + FRASE EN FONDO ROJO
+      // PLIEGO 4: PÁGS 8 - 9 (CARTA AS DE CORAZONES + FRASE EN FONDO ROJO)
       {
         single: false,
         label: 'Págs. 8 – 9',
@@ -2101,9 +2097,7 @@
               <div style="text-align: left; font-family: 'Cormorant Garamond', serif; font-weight: 700; font-size: 1.35rem; line-height: 1; color: var(--ink);">
                 A<br><span style="color: var(--burgundy);">♥</span>
               </div>
-              <div class="mag-bw-photo-box" style="width: 122px; height: 165px; margin: 0 auto;">
-                <span>Foto pareja<br>(B&amp;N)</span>
-              </div>
+              ${photoSlot('foto6.jpeg', 'Foto carta', true, 'width: 124px; height: 165px; margin: 0 auto;')}
               <div style="text-align: right; font-family: 'Cormorant Garamond', serif; font-weight: 700; font-size: 1.35rem; line-height: 1; color: var(--ink); transform: rotate(180deg);">
                 A<br><span style="color: var(--burgundy);">♥</span>
               </div>
@@ -2119,30 +2113,26 @@
           </div>
         `
       },
-      // 5: COLLAGE DE MOMENTOS CON FECHAS
+      // PLIEGO 5: PÁGS 10 - 11 (COLLAGE DE 6 MOMENTOS)
       {
         single: false,
         label: 'Págs. 10 – 11',
         html: `
-          <div class="book-page page-cream" style="padding: 18px; gap: 10px;">
-            <div class="mag-bw-photo-box" style="width: 100%; height: 48%;">
-              <span>Momento especial 1 (B&amp;N)</span>
-            </div>
-            <div class="mag-bw-photo-box" style="width: 100%; height: 48%;">
-              <span>Momento especial 2 (B&amp;N)</span>
-            </div>
+          <div class="book-page page-cream" style="padding: 16px; gap: 10px;">
+            ${photoSlot('foto7.jpeg', 'Momento B&N 1', true, 'width: 100%; height: 48%;')}
+            ${photoSlot('foto8.jpeg', 'Momento B&N 2', true, 'width: 100%; height: 48%;')}
             <span class="page-num-tag left">10</span>
           </div>
 
-          <div class="book-page page-cream" style="padding: 20px 18px; justify-content: space-between;">
+          <div class="book-page page-cream" style="padding: 18px 16px; justify-content: space-between;">
             <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
               <div>
-                <div style="font-size: 0.56rem; font-weight: 800; color: var(--burgundy); margin-bottom: 3px;">NUESTRA PRIMERA CITA</div>
-                <div class="mag-bw-photo-box" style="height: 118px; filter: none;"><span>Foto 1</span></div>
+                <div style="font-size: 0.56rem; font-weight: 800; color: var(--burgundy); margin-bottom: 3px;">NUESTRAS SALIDAS</div>
+                ${photoSlot('foto9.jpeg', 'Recuerdo 1', false, 'height: 118px;')}
               </div>
               <div>
-                <div style="font-size: 0.56rem; font-weight: 800; color: var(--burgundy); margin-bottom: 3px;">UN DÍA INOLVIDABLE</div>
-                <div class="mag-bw-photo-box" style="height: 118px; filter: none;"><span>Foto 2</span></div>
+                <div style="font-size: 0.56rem; font-weight: 800; color: var(--burgundy); margin-bottom: 3px;">DÍAS CONTIGO</div>
+                ${photoSlot('foto10.jpeg', 'Recuerdo 2', false, 'height: 118px;')}
               </div>
             </div>
 
@@ -2152,11 +2142,11 @@
 
             <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
               <div>
-                <div class="mag-bw-photo-box" style="height: 118px; filter: none;"><span>Foto 3</span></div>
+                ${photoSlot('foto11.jpeg', 'Recuerdo 3', false, 'height: 118px;')}
                 <div style="font-size: 0.56rem; font-weight: 800; color: var(--burgundy); margin-top: 3px;">RISAS JUNTOS</div>
               </div>
               <div>
-                <div class="mag-bw-photo-box" style="height: 118px; filter: none;"><span>Foto 4</span></div>
+                ${photoSlot('foto12.jpeg', 'Recuerdo 4', false, 'height: 118px;')}
                 <div style="font-size: 0.56rem; font-weight: 800; color: var(--burgundy); margin-top: 3px;">SIEMPRE TÚ</div>
               </div>
             </div>
@@ -2164,10 +2154,56 @@
           </div>
         `
       },
-      // 6: 9 RAZONES POR LAS QUE TE AMO + FOTO B&N
+      // PLIEGO 6: PÁGS 12 - 13 (FOTOS B&N CON FECHA + FOTO A PÁGINA COMPLETA)
       {
         single: false,
         label: 'Págs. 12 – 13',
+        html: `
+          <div class="book-page page-cream" style="padding: 16px 18px; justify-content: space-between;">
+            ${photoSlot('foto13.jpeg', 'Panorámica B&N', true, 'width: 100%; height: 48%;')}
+            <div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; height: 46%; margin-top: 8px;">
+              ${photoSlot('foto14.jpeg', 'Detalle manos B&N', true, 'width: 54%; height: 100%;')}
+              <div style="width: 44%; text-align: left; padding-bottom: 14px;">
+                <div style="font-family: 'Caveat', cursive; font-size: 1.18rem; color: var(--burgundy); line-height: 1.2;">
+                  Nuestros días<br>favoritos ♥
+                </div>
+              </div>
+            </div>
+            <span class="page-num-tag left">12</span>
+          </div>
+
+          <div class="book-page page-cream" style="padding: 0;">
+            ${photoSlot('foto15.jpeg', 'Foto página completa', false, 'width: 100%; height: 100%; min-height: 450px; border: none;')}
+            <span class="page-num-tag right" style="color: #fff; text-shadow: 0 1px 4px rgba(0,0,0,0.6);">13</span>
+          </div>
+        `
+      },
+      // PLIEGO 7: PÁGS 14 - 15 (FONDO RAYAS + HOJA ARRANCADA + TIRA DE 3 FOTOS)
+      {
+        single: false,
+        label: 'Págs. 14 – 15',
+        html: `
+          <div class="book-page page-burgundy-stripes" style="align-items: center;">
+            <div class="torn-note-sheet">
+              <p style="font-family: 'Caveat', cursive; font-size: 1.38rem; color: var(--burgundy); text-align: center; line-height: 1.28;">
+                Me tienes hechizada<br>en cuerpo y alma.
+              </p>
+            </div>
+            <span class="page-num-tag left" style="color: #fff;">14</span>
+          </div>
+
+          <div class="book-page page-burgundy-stripes" style="padding: 18px 26px; gap: 10px; align-items: center;">
+            ${photoSlot('foto16.jpeg', 'Tira foto 1', false, 'width: 82%; height: 124px; border: 2px solid #fff7f0;')}
+            ${photoSlot('foto17.jpeg', 'Tira foto 2', false, 'width: 82%; height: 124px; border: 2px solid #fff7f0;')}
+            ${photoSlot('foto18.jpeg', 'Tira foto 3', false, 'width: 82%; height: 124px; border: 2px solid #fff7f0;')}
+            <span class="page-num-tag right" style="color: #fff;">15</span>
+          </div>
+        `
+      },
+      // PLIEGO 8: PÁGS 16 - 17 (9 RAZONES POR LAS QUE TE AMO + FOTO B&N)
+      {
+        single: false,
+        label: 'Págs. 16 – 17',
         html: `
           <div class="book-page page-burgundy" style="padding: 22px 18px; text-align: center;">
             <div style="font-family: 'Caveat', cursive; font-size: 1.65rem; color: #f8efe6;">
@@ -2183,26 +2219,24 @@
                 </div>
               `).join('')}
             </div>
-            <span class="page-num-tag left" style="color: #fff;">12</span>
+            <span class="page-num-tag left" style="color: #fff;">16</span>
           </div>
 
           <div class="book-page page-cream" style="padding: 18px;">
-            <div class="mag-bw-photo-box" style="width: 100%; height: 100%; min-height: 360px;">
-              <span>Aquí irá nuestra foto<br>abrazados (B&amp;N)</span>
-            </div>
-            <span class="page-num-tag right">13</span>
+            ${photoSlot('foto19.jpeg', 'Foto abrazados B&N', true, 'width: 100%; height: 100%; min-height: 365px;')}
+            <span class="page-num-tag right">17</span>
           </div>
         `
       },
-      // 7: CONTRAPORTADA
+      // PLIEGO 9: CONTRAPORTADA
       {
         single: true,
         label: 'Contraportada',
         html: `
           <div class="book-page page-cream" style="align-items: center; padding: 32px 24px;">
-            <div class="mag-bw-photo-box" style="width: 245px; height: 335px; position: relative;">
-              <span>Foto final de nosotros<br>(B&amp;N)</span>
-              <span style="position: absolute; bottom: 12px; right: 14px; font-family: 'Caveat', cursive; font-size: 1.25rem; color: var(--burgundy); font-weight: 700; filter: none;">
+            <div style="width: 245px; height: 335px; position: relative;">
+              ${photoSlot('foto20.jpeg', 'Foto final B&N', true, 'width: 100%; height: 100%;')}
+              <span style="position: absolute; bottom: 12px; right: 14px; z-index: 4; font-family: 'Caveat', cursive; font-size: 1.25rem; color: var(--burgundy); font-weight: 700; background: rgba(246, 241, 233, 0.85); padding: 2px 8px; border-radius: 6px;">
                 Te amo por siempre ♥
               </span>
             </div>
@@ -2231,7 +2265,6 @@
       renderSpread();
     }
 
-    // Inicializar lista de canciones
     renderTracklist();
   </script>
 </body>

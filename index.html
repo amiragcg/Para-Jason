@@ -195,7 +195,6 @@
       transform: translateY(0);
     }
 
-    /* Flores acuarela decorativas en las esquinas de la pantalla */
     .corner-floral {
       position: fixed;
       width: 240px;
@@ -246,7 +245,7 @@
     }
 
     /* =========================================
-       CASSETTE BOTÁNICO IDÉNTICO AL VIDEO
+       CASSETTE BOTÁNICO
        ========================================= */
     .cassette-container {
       display: flex;
@@ -300,7 +299,6 @@
     .screw.bl { bottom: 10px; left: 10px; }
     .screw.br { bottom: 10px; right: 10px; }
 
-    /* Etiqueta central crema con ramas botánicas, flores y lazo vichy */
     .cassette-label {
       background: #f8f2e7;
       border-radius: 11px;
@@ -341,7 +339,6 @@
       letter-spacing: 0.8px;
     }
 
-    /* Cinta adhesiva beige con texto manuscrito */
     .washi-tape-title {
       background: rgba(235, 221, 198, 0.88);
       border-left: 2px dashed rgba(175, 155, 125, 0.6);
@@ -414,9 +411,9 @@
       font-size: 0.68rem;
       font-weight: 700;
       color: var(--sage-deep);
-      background: rgba(248, 242, 231, 0.82);
+      background: rgba(248, 242, 231, 0.85);
       border-radius: 6px;
-      padding: 1px 6px;
+      padding: 1px 8px;
       align-self: center;
     }
 
@@ -545,8 +542,8 @@
     }
 
     .play-circle-btn {
-      width: 34px;
-      height: 34px;
+      width: 36px;
+      height: 36px;
       border-radius: 50%;
       border: 1px solid var(--border);
       background: var(--cream);
@@ -555,6 +552,8 @@
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
+      font-size: 0.85rem;
+      transition: 0.2s;
     }
 
     .track-item.active .play-circle-btn {
@@ -584,7 +583,7 @@
 
     .yt-frame-wrap {
       width: 100%;
-      height: 82px;
+      height: 86px;
       border-radius: 8px;
       overflow: hidden;
       background: #231f1d;
@@ -750,7 +749,6 @@
       cursor: pointer;
     }
 
-    /* Escena del ramo kraft + 2 mini cuadros vintage */
     .bouquet-and-frames {
       display: flex;
       align-items: center;
@@ -780,7 +778,7 @@
     }
 
     .vintage-mini-frame {
-      width: 96px;
+      width: 102px;
       background: #fdf8f0;
       padding: 6px 6px 10px;
       border-radius: 6px;
@@ -806,7 +804,6 @@
       z-index: 4;
     }
 
-    /* Hilo decorativo arriba de cada cuadrito */
     .vintage-mini-frame::before {
       content: "";
       position: absolute;
@@ -820,7 +817,7 @@
 
     .mini-photo-slot {
       width: 100%;
-      height: 92px;
+      height: 98px;
       border-radius: 3px;
       overflow: hidden;
       background: #eadbc6;
@@ -829,19 +826,31 @@
       justify-content: center;
     }
 
-    .mini-photo-slot img {
+    /* Encuadre automático para que sus caritas salgan centradas incluso sin recortar la foto */
+    .mini-photo-slot img.jason-crop {
       width: 100%;
       height: 100%;
       object-fit: cover;
+      object-position: 48% 36%;
+      transform: scale(1.45);
+      display: block;
+    }
+
+    .mini-photo-slot img.amira-crop {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 48% 48%;
+      transform: scale(1.55);
       display: block;
     }
 
     .mini-frame-caption {
       font-family: 'Caveat', cursive;
-      font-size: 0.98rem;
+      font-size: 1.02rem;
       font-weight: 700;
       color: var(--ink);
-      margin-top: 4px;
+      margin-top: 5px;
       display: block;
     }
 
@@ -872,7 +881,7 @@
 
     .secret-player-box {
       width: 100%;
-      height: 92px;
+      height: 96px;
       border-radius: 12px;
       overflow: hidden;
       border: 1.5px solid #ecc6ce;
@@ -917,7 +926,6 @@
 
   <!-- PANTALLA 2: MIXTAPE PRINCIPAL -->
   <main id="main-stage">
-    <!-- Flores acuarela decorativas en esquinas -->
     <svg class="corner-floral top-left" viewBox="0 0 220 220" fill="none">
       <defs>
         <radialGradient id="peonyGrad1" cx="40%" cy="40%" r="65%">
@@ -960,9 +968,7 @@
           <span class="screw br"></span>
 
           <div class="cassette-label">
-            <!-- Ilustración botánica exacta dentro de la etiqueta del cassette -->
             <svg class="cassette-botanical-bg" viewBox="0 0 420 200" fill="none" preserveAspectRatio="none">
-              <!-- Ramitas izquierda -->
               <path d="M26 175 C22 125, 25 75, 34 25" stroke="#899b7c" stroke-width="2" stroke-linecap="round"/>
               <ellipse cx="18" cy="135" rx="9" ry="4" transform="rotate(-35 18 135)" fill="#9cb08e"/>
               <ellipse cx="33" cy="115" rx="9" ry="4" transform="rotate(35 33 115)" fill="#9cb08e"/>
@@ -970,7 +976,6 @@
               <ellipse cx="36" cy="65" rx="9" ry="4" transform="rotate(35 36 65)" fill="#9cb08e"/>
               <ellipse cx="25" cy="40" rx="8" ry="3.5" transform="rotate(-30 25 40)" fill="#9cb08e"/>
 
-              <!-- Ramitas derecha -->
               <path d="M394 175 C398 125, 395 75, 386 25" stroke="#899b7c" stroke-width="2" stroke-linecap="round"/>
               <ellipse cx="402" cy="135" rx="9" ry="4" transform="rotate(35 402 135)" fill="#9cb08e"/>
               <ellipse cx="387" cy="115" rx="9" ry="4" transform="rotate(-35 387 115)" fill="#9cb08e"/>
@@ -978,7 +983,6 @@
               <ellipse cx="384" cy="65" rx="9" ry="4" transform="rotate(-35 384 65)" fill="#9cb08e"/>
               <ellipse cx="395" cy="40" rx="8" ry="3.5" transform="rotate(30 395 40)" fill="#9cb08e"/>
 
-              <!-- Ramitas inferiores izquierda y derecha -->
               <path d="M55 180 C85 162, 115 155, 145 156" stroke="#899b7c" stroke-width="1.8" stroke-linecap="round"/>
               <ellipse cx="85" cy="160" rx="8" ry="3.5" transform="rotate(-25 85 160)" fill="#9cb08e"/>
               <ellipse cx="115" cy="154" rx="8" ry="3.5" transform="rotate(-15 115 154)" fill="#9cb08e"/>
@@ -987,16 +991,15 @@
               <ellipse cx="335" cy="160" rx="8" ry="3.5" transform="rotate(25 335 160)" fill="#9cb08e"/>
               <ellipse cx="305" cy="154" rx="8" ry="3.5" transform="rotate(15 305 154)" fill="#9cb08e"/>
 
-              <!-- Flor pastel y lacito vichy rosado al centro inferior (igual al video) -->
               <circle cx="182" cy="168" r="14" fill="#efd0ba"/>
               <circle cx="182" cy="168" r="7" fill="#d99b7e"/>
               <circle cx="163" cy="173" r="8" fill="#f5d5dc"/>
-              <!-- Lacito vichy rosado -->
+
               <polygon points="224,167 208,159 211,175" fill="#df8296"/>
               <polygon points="224,167 240,159 237,175" fill="#df8296"/>
               <path d="M222 168 L214 184 M226 168 L234 184" stroke="#df8296" stroke-width="3" stroke-linecap="round"/>
               <circle cx="224" cy="167" r="4" fill="#c25b72"/>
-              <!-- Puntitos dorados suaves -->
+
               <circle cx="65" cy="48" r="2" fill="#d2b48c"/>
               <circle cx="355" cy="48" r="2" fill="#d2b48c"/>
               <circle cx="135" cy="174" r="2" fill="#d2b48c"/>
@@ -1072,13 +1075,12 @@
     <span class="secret-pill-text">Hay algo más aquí</span>
   </button>
 
-  <!-- MODAL SECRETO: RAMO REALISTA + MINI JASON & MINI AMIRA + ALGO ME GUSTA DE TI -->
+  <!-- MODAL SECRETO: RAMO REALISTA + MINI JASON Y MINI AMIRA + ALGO ME GUSTA DE TI -->
   <div id="secret-modal" onclick="if(event.target === this) closeSecretModal()">
     <div class="secret-card">
       <button class="close-secret-btn" onclick="closeSecretModal()">✕</button>
 
       <div class="bouquet-and-frames">
-        <!-- Ramo de rosas en papel kraft con lazo -->
         <svg class="bouquet-realistic" viewBox="0 0 210 230" fill="none">
           <defs>
             <linearGradient id="kraftPaper" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -1098,66 +1100,54 @@
             </radialGradient>
           </defs>
 
-          <!-- Papel kraft posterior -->
           <polygon points="32,85 105,22 178,85 135,180 75,180" fill="#d3b48c" stroke="#b39268" stroke-width="1.5"/>
-          <!-- Tallos verdes abajo -->
           <path d="M92 175 L82 222 M100 175 L96 225 M108 175 L112 224 M116 175 L125 220" stroke="#5d7453" stroke-width="4" stroke-linecap="round"/>
 
-          <!-- Hojas de eucalipto y follaje -->
           <ellipse cx="52" cy="82" rx="22" ry="10" transform="rotate(-38 52 82)" fill="#77916c"/>
           <ellipse cx="158" cy="82" rx="22" ry="10" transform="rotate(38 158 82)" fill="#77916c"/>
           <ellipse cx="105" cy="36" rx="18" ry="9" fill="#6b8560"/>
           <ellipse cx="75" cy="52" rx="16" ry="8" transform="rotate(-25 75 52)" fill="#89a37e"/>
           <ellipse cx="135" cy="52" rx="16" ry="8" transform="rotate(25 135 52)" fill="#89a37e"/>
 
-          <!-- Rosas y peonías con pétalos en capas -->
-          <!-- Rosa izquierda -->
           <circle cx="72" cy="86" r="27" fill="url(#roseRealPink)"/>
           <path d="M56 86 C60 70, 84 70, 88 86 C84 100, 60 100, 56 86 Z" stroke="#b8546b" stroke-width="1.5" fill="none" opacity="0.6"/>
           <circle cx="72" cy="86" r="10" fill="#c9657c" opacity="0.7"/>
 
-          <!-- Rosa derecha -->
           <circle cx="138" cy="86" r="27" fill="url(#roseRealPink)"/>
           <path d="M122 86 C126 70, 150 70, 154 86 C150 100, 126 100, 122 86 Z" stroke="#b8546b" stroke-width="1.5" fill="none" opacity="0.6"/>
           <circle cx="138" cy="86" r="10" fill="#c9657c" opacity="0.7"/>
 
-          <!-- Peonía superior crema -->
           <circle cx="105" cy="64" r="26" fill="url(#roseRealCream)"/>
           <circle cx="105" cy="64" r="12" fill="#e6c4a8" opacity="0.65"/>
 
-          <!-- Rosa central principal -->
           <circle cx="105" cy="102" r="28" fill="url(#roseRealPink)"/>
           <path d="M88 102 C93 84, 117 84, 122 102 C117 118, 93 118, 88 102 Z" stroke="#a8445b" stroke-width="1.6" fill="none" opacity="0.65"/>
           <circle cx="105" cy="102" r="11" fill="#be566e"/>
 
-          <!-- Florecitas blancas pequeñas -->
           <circle cx="62" cy="112" r="11" fill="#fffaf3"/>
           <circle cx="62" cy="112" r="4" fill="#d9a87e"/>
           <circle cx="148" cy="112" r="11" fill="#fffaf3"/>
           <circle cx="148" cy="112" r="4" fill="#d9a87e"/>
 
-          <!-- Envoltorio frontal de papel kraft -->
           <polygon points="38,112 105,134 172,112 134,185 76,185" fill="url(#kraftPaper)" stroke="#b39268" stroke-width="1.5"/>
           <polygon points="38,112 105,134 92,185 76,185" fill="#c7a87e" opacity="0.65"/>
 
-          <!-- Cuerda de yute / lazo -->
           <path d="M77 166 Q105 176 133 166" stroke="#8c6d46" stroke-width="4.5" stroke-linecap="round"/>
           <path d="M105 171 C90 160, 82 178, 105 171 C128 160, 120 178, 105 171 Z" stroke="#8c6d46" stroke-width="3" fill="none"/>
           <path d="M103 172 L92 194 M107 172 L118 194" stroke="#8c6d46" stroke-width="3" stroke-linecap="round"/>
         </svg>
 
-        <!-- Dos mini cuadros vintage con las fotos de mini Jason y mini Amira -->
         <div class="mini-frames-column">
           <div class="vintage-mini-frame jason-frame">
             <div class="mini-photo-slot">
-              <img src="jason.jpg" alt="Mini Jason" onerror="this.style.display='none'; this.parentElement.innerHTML='<span style=&quot;font-size:0.7rem;color:#7a6855;padding:6px;&quot;>Sube jason.jpg</span>';">
+              <img class="jason-crop" src="jason.jpg" alt="Mini Jason" onerror="this.style.display='none'; this.parentElement.innerHTML='<span style=&quot;font-size:0.7rem;color:#7a6855;padding:6px;&quot;>Sube jason.jpg</span>';">
             </div>
             <span class="mini-frame-caption">Mini Jason ♥</span>
           </div>
 
           <div class="vintage-mini-frame amira-frame">
             <div class="mini-photo-slot">
-              <img src="amira.jpg" alt="Mini Amira" onerror="this.style.display='none'; this.parentElement.innerHTML='<span style=&quot;font-size:0.7rem;color:#7a6855;padding:6px;&quot;>Sube amira.jpg</span>';">
+              <img class="amira-crop" src="amira.jpg" alt="Mini Amira" onerror="this.style.display='none'; this.parentElement.innerHTML='<span style=&quot;font-size:0.7rem;color:#7a6855;padding:6px;&quot;>Sube amira.jpg</span>';">
             </div>
             <span class="mini-frame-caption">Mini Amira ♥</span>
           </div>
@@ -1177,7 +1167,7 @@
       A: [
         { id: 'a1', num: '01', title: 'Volví a nacer', artist: 'Carlos Vives' },
         { id: 'a2', num: '02', title: 'Nota de amor', artist: 'Wisin, Carlos Vives ft. Daddy Yankee' },
-        { id: 'a3', num: '03', title: 'Luna (MTV Unplugged)', artist: 'Zoé' }
+        { id: 'a3', num: '03', title: 'Luna', artist: 'Zoé' }
       ],
       B: [
         { id: 'b1', num: '01', title: 'Iris', artist: 'Goo Goo Dolls' },
@@ -1187,24 +1177,22 @@
     };
 
     const VERIFIED_SONGS = {
-      a1: { title: 'Volví a nacer', artist: 'Carlos Vives', yt: 'G8S_T6b-d0E' },
-      a2: { title: 'Nota de amor', artist: 'Wisin, Carlos Vives ft. Daddy Yankee', yt: 'b6vSf0cA9qY' },
-      a3: { title: 'Luna (MTV Unplugged)', artist: 'Zoé', yt: '7h2ryOg123A' },
-      b1: { title: 'Iris', artist: 'Goo Goo Dolls', yt: 'NdYWuo9OFAw' },
-      b2: { title: 'Yo te voy a amar', artist: 'Los Vásquez', yt: '4u6b-0_A6xU' },
-      b3: { title: "Don't Let Me Go", artist: 'Cigarettes After Sex', yt: 'pZ31pyTZpnI' },
-      secret: { title: 'Algo me gusta de ti', artist: 'Wisin & Yandel', yt: '47YClVMlthI' }
+      a1: { title: 'Volví a nacer', artist: 'Carlos Vives', yt: 'NC1kxtnhRgU' },
+      a2: { title: 'Nota de amor', artist: 'Wisin, Carlos Vives ft. Daddy Yankee', yt: 'XSCL5Uo1h4M' },
+      a3: { title: 'Luna', artist: 'Zoé', yt: 'lY3g3h0iP3A' },
+      b1: { title: 'Iris', artist: 'Goo Goo Dolls', yt: 'WtbYM7Hm_Pk' },
+      b2: { title: 'Yo te voy a amar', artist: 'Los Vásquez', yt: '6W4L2O-JQ-w' },
+      b3: { title: "Don't Let Me Go", artist: 'Cigarettes After Sex', yt: 'CUbJQGqFoi0' },
+      secret: { title: 'Algo me gusta de ti', artist: 'Wisin & Yandel', yt: 'JL48tS4hohw' }
     };
 
     let currentSide = 'A';
     let currentTrackKey = null;
 
-    // Genera una peonía/rosa multicapa realista en SVG para la explosión
     function buildRealisticPeonySVG(outer, mid, inner, center) {
       return `
         <svg viewBox="0 0 120 120" width="100%" height="100%">
           <g transform="translate(60,60)">
-            <!-- Pétalos exteriores grandes -->
             <ellipse cx="0" cy="-30" rx="22" ry="30" fill="${outer}" transform="rotate(0)"/>
             <ellipse cx="0" cy="-30" rx="22" ry="30" fill="${outer}" transform="rotate(51)"/>
             <ellipse cx="0" cy="-30" rx="22" ry="30" fill="${outer}" transform="rotate(102)"/>
@@ -1212,14 +1200,12 @@
             <ellipse cx="0" cy="-30" rx="22" ry="30" fill="${outer}" transform="rotate(204)"/>
             <ellipse cx="0" cy="-30" rx="22" ry="30" fill="${outer}" transform="rotate(255)"/>
             <ellipse cx="0" cy="-30" rx="22" ry="30" fill="${outer}" transform="rotate(306)"/>
-            <!-- Segunda capa de pétalos -->
             <ellipse cx="0" cy="-21" rx="17" ry="22" fill="${mid}" transform="rotate(25)"/>
             <ellipse cx="0" cy="-21" rx="17" ry="22" fill="${mid}" transform="rotate(85)"/>
             <ellipse cx="0" cy="-21" rx="17" ry="22" fill="${mid}" transform="rotate(145)"/>
             <ellipse cx="0" cy="-21" rx="17" ry="22" fill="${mid}" transform="rotate(205)"/>
             <ellipse cx="0" cy="-21" rx="17" ry="22" fill="${mid}" transform="rotate(265)"/>
             <ellipse cx="0" cy="-21" rx="17" ry="22" fill="${mid}" transform="rotate(325)"/>
-            <!-- Corazón interno -->
             <circle cx="0" cy="0" r="16" fill="${inner}"/>
             <circle cx="-3" cy="-3" r="9" fill="${center}" opacity="0.85"/>
             <circle cx="3" cy="2" r="5" fill="#fff5eb" opacity="0.9"/>
@@ -1238,7 +1224,6 @@
         ['#fffaf4', '#f4e4d2', '#e2c2a4', '#c99b76']
       ];
 
-      // 42 peonías y rosas en capas cubriendo toda la pantalla
       for (let i = 0; i < 42; i++) {
         const flower = document.createElement('div');
         flower.className = 'bloom-flower';
@@ -1285,7 +1270,7 @@
       container.innerHTML = list.map(track => {
         const isCurrent = currentTrackKey === track.id;
         return `
-          <div class="track-item ${isCurrent ? 'active' : ''}" onclick="playTrack('${track.id}')">
+          <div class="track-item ${isCurrent ? 'active' : ''}" onclick="toggleTrack('${track.id}')">
             <div class="track-left">
               <span class="track-num">${track.num}</span>
               <div>
@@ -1293,13 +1278,19 @@
                 <span class="track-artist">${track.artist}</span>
               </div>
             </div>
-            <div class="play-circle-btn">${isCurrent ? '♫' : '▶'}</div>
+            <div class="play-circle-btn" title="${isCurrent ? 'Detener' : 'Reproducir'}">${isCurrent ? '■' : '▶'}</div>
           </div>
         `;
       }).join('');
     }
 
-    function playTrack(trackKey) {
+    // Play / Stop toggle en el mismo botón
+    function toggleTrack(trackKey) {
+      if (currentTrackKey === trackKey) {
+        stopPlayback();
+        return;
+      }
+
       const song = VERIFIED_SONGS[trackKey];
       if (!song) return;
 
@@ -1322,12 +1313,22 @@
       renderTracklist();
     }
 
-    function openSecretModal() {
+    function stopPlayback() {
+      currentTrackKey = null;
+      document.getElementById('cassette-now-label').innerText = 'Toca una canción abajo para darle play';
+      document.getElementById('player-status-text').innerText = 'Reproducción detenida';
+      document.getElementById('cassette-body').classList.remove('playing');
+      document.getElementById('equalizer-bars').classList.remove('animating');
       document.getElementById('main-yt-container').innerHTML = `
         <div style="height: 100%; display: flex; align-items: center; justify-content: center; color: #cbbba8; font-size: 0.75rem;">
-          Sonando canción especial...
+          Reproductor detenido · Elige una pista arriba
         </div>
       `;
+      renderTracklist();
+    }
+
+    function openSecretModal() {
+      stopPlayback();
       document.getElementById('cassette-body').classList.add('playing');
       document.getElementById('secret-modal').classList.add('open');
 

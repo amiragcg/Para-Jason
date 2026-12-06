@@ -1209,7 +1209,7 @@
     .page-num-tag.left { left: 13px; }
     .page-num-tag.right { right: 13px; }
 
-    /* Slot inteligente para fotos: muestra la foto si existe en GitHub, o el marco con su nombre si aún no se sube */
+    /* Slot inteligente para fotos */
     .photo-slot-box {
       background: #e6dfd5;
       border: 1px dashed #bfb3a3;
@@ -1293,7 +1293,6 @@
       justify-content: space-between;
     }
 
-    /* Hoja arrancada de cuaderno página 14 */
     .torn-note-sheet {
       background: #fbf7f0;
       width: 86%;
@@ -1947,7 +1946,6 @@
     /* =========================================
        REVISTA INTERACTIVA (18 PÁGINAS / 10 PLIEGOS)
        ========================================= */
-    // Helper: genera el cuadro de foto que carga automático fotoX.jpeg si existe en GitHub
     function photoSlot(filename, caption, isBW = false, extraStyle = '') {
       return `
         <div class="photo-slot-box ${isBW ? 'bw' : ''}" style="${extraStyle}">
@@ -1970,17 +1968,17 @@
     ];
 
     const BOOK_SPREADS = [
-      // PLIEGO 0: PORTADA (2 fotos)
+      // PLIEGO 0: PORTADA (pichidangui.png + fantasilandia.jpeg)
       {
         single: true,
         label: 'Portada',
         html: `
           <div class="book-page page-cream" style="align-items: center; text-align: center; padding: 36px 24px;">
-            ${photoSlot('foto1.jpeg', 'Portada 1', true, 'width: 118px; height: 112px; margin-bottom: 10px;')}
+            ${photoSlot('pichidangui.png', 'Pichidangui', true, 'width: 118px; height: 112px; margin-bottom: 10px;')}
 
             <div style="display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; margin: 2px 0;">
               <span style="font-family: 'Caveat', cursive; font-size: 1.25rem; color: var(--burgundy);">te amo</span>
-              ${photoSlot('foto2.jpeg', 'Portada 2', true, 'width: 118px; height: 112px;')}
+              ${photoSlot('fantasilandia.jpeg', 'Fantasilandia', true, 'width: 118px; height: 112px;')}
               <span style="font-family: 'Caveat', cursive; font-size: 1.25rem; color: var(--burgundy);">mi vida</span>
             </div>
 
